@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Конвейерная линия с грузом</title>
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8a9090"/><stop offset="1" stop-color="#414849"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#858b8a"/><stop offset="1" stop-color="#4a5151"/></linearGradient>
+  </defs>
+  <ellipse cx="158" cy="245" rx="125" ry="13" fill="#252a2b" opacity=".18"/>
+  <path d="M39 123h242l-19 69H58z" fill="#303637" stroke="#888e8d" stroke-width="7"/>
+  <path d="M50 132h222" stroke="#c1c5c2" stroke-width="5"/>
+  <g fill="#5c6363" stroke="#a2a7a5" stroke-width="4"><circle cx="65" cy="161" r="13"/><circle cx="99" cy="161" r="13"/><circle cx="133" cy="161" r="13"/><circle cx="167" cy="161" r="13"/><circle cx="201" cy="161" r="13"/><circle cx="235" cy="161" r="13"/><circle cx="264" cy="161" r="13"/></g>
+  <path d="M82 77h79v53H82z" fill="url(#box)" stroke="#b2b7b4" stroke-width="5"/>
+  <path d="M161 77l42 19v51l-42-17z" fill="#42494a" stroke="#9ca2a0" stroke-width="5"/>
+  <path d="M82 77l42-18 79 18-42 20z" fill="#6c7373" stroke="#b2b7b4" stroke-width="5"/>
+  <path d="M113 79h27v18h-27z" fill="#ff672e"/>
+  <path d="M73 190v38m173-38v38m-173 0h39m134 0h-39" stroke="url(#frame)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M43 120h234" stroke="#ff672e" stroke-width="4"/>
+</svg>

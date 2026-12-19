@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Упругая муфта и приводной вал</title>
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8adab"/><stop offset=".28" stop-color="#555c5d"/><stop offset=".72" stop-color="#303637"/><stop offset="1" stop-color="#858b89"/></linearGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#747b7b"/><stop offset="1" stop-color="#303637"/></linearGradient>
+  </defs>
+  <ellipse cx="158" cy="228" rx="120" ry="15" fill="#252a2b" opacity=".18"/>
+  <path d="M26 112h91v54H26zM203 112h91v54h-91z" fill="url(#steel)" stroke="#252a2b" stroke-width="5"/>
+  <path d="M40 104v70m18-70v70m18-70v70m18-70v70m123-70v70m18-70v70m18-70v70m18-70v70" stroke="#b3b8b5" stroke-width="5" opacity=".7"/>
+  <path d="M111 82h98v114h-98z" rx="12" fill="url(#hub)" stroke="#a0a5a3" stroke-width="7"/>
+  <path d="M127 94h66v90h-66z" fill="#252a2b" stroke="#656c6d" stroke-width="5"/>
+  <path d="M127 113h66v14h-66m0 29h66v14h-66" fill="#ff672e"/>
+  <g fill="#c4c8c5" stroke="#3b4142" stroke-width="4"><circle cx="121" cy="96" r="6"/><circle cx="199" cy="96" r="6"/><circle cx="121" cy="182" r="6"/><circle cx="199" cy="182" r="6"/></g>
+  <path d="M42 194h236v17H42z" fill="#4a5051"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Дизельная генераторная установка</title>
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a8181"/><stop offset=".42" stop-color="#454b4c"/><stop offset="1" stop-color="#222728"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="244" rx="122" ry="14" fill="#252a2b" opacity=".2"/>
+  <path d="M36 82q0-14 16-14h215q16 0 16 15v126q0 15-16 15H52q-16 0-16-15z" fill="url(#shell)" stroke="#969c9b" stroke-width="8"/>
+  <path d="M54 91h134v111H54z" fill="#252a2b" stroke="#6b7272" stroke-width="5"/>
+  <path d="M68 105h105v26H68z" fill="#171c1d" stroke="#a5aaa8" stroke-width="4"/>
+  <rect x="79" y="112" width="24" height="12" fill="#ff672e"/><path d="M111 115h50" stroke="#7b8282" stroke-width="5"/>
+  <g stroke="#868d8c" stroke-width="5"><path d="M68 147h105"/><path d="M68 160h105"/><path d="M68 173h105"/><path d="M68 186h105"/></g>
+  <path d="M201 91h58v111h-58z" fill="#303637" stroke="#777e7e" stroke-width="5"/>
+  <g fill="#a5aaa8"><circle cx="216" cy="112" r="5"/><circle cx="237" cy="112" r="5"/><circle cx="216" cy="133" r="5"/><circle cx="237" cy="133" r="5"/></g>
+  <path d="M216 159h28v26h-28z" fill="#1c2122" stroke="#747b7b" stroke-width="4"/>
+  <path d="M54 225v18h14v-18m180 0v18h14v-18" fill="#303637"/>
+</svg>

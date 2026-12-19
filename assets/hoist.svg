@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Электрическая таль с крюком</title>
+  <defs>
+    <linearGradient id="hoist" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#858b8b"/><stop offset=".42" stop-color="#4c5354"/><stop offset="1" stop-color="#252a2b"/></linearGradient>
+  </defs>
+  <ellipse cx="163" cy="255" rx="84" ry="11" fill="#252a2b" opacity=".18"/>
+  <path d="M61 39h198v26H61z" fill="#343a3b" stroke="#8a9090" stroke-width="5"/>
+  <circle cx="91" cy="78" r="17" fill="#303637" stroke="#a0a5a3" stroke-width="7"/><circle cx="230" cy="78" r="17" fill="#303637" stroke="#a0a5a3" stroke-width="7"/>
+  <path d="M108 62h105v82h-105z" fill="url(#hoist)" stroke="#9ba1a0" stroke-width="6"/>
+  <path d="M124 75h68v47h-68z" fill="#252a2b" stroke="#52595a" stroke-width="4"/>
+  <path d="M138 85h38v10h-38z" fill="#ff672e"/><path d="M138 104h38" stroke="#a1a6a4" stroke-width="6"/>
+  <path d="M145 144v66m28-66v66" stroke="#777e7e" stroke-width="5" stroke-dasharray="7 5"/>
+  <path d="M132 205h54l-9 24h-36z" fill="#303637" stroke="#929897" stroke-width="5"/>
+  <path d="M158 229c0 20 24 22 31 7 4-9 0-16-6-21" fill="none" stroke="#737a7b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M116 144h81" stroke="#ff672e" stroke-width="5"/>
+</svg>

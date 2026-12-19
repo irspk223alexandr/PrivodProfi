@@ -6,6 +6,142 @@ const categories = {
   automation: "Промышленная автоматика"
 };
 
+// Add technicalDescription, photos and drawings here for each catalog category.
+const equipmentCategories = [
+  {
+    id: "drives",
+    title: "Мотор-редукторы, редукторы и вариаторы",
+    teaser: "Узлы передачи мощности и регулирования скорости.",
+    description: "Приводные узлы соединяют двигатель с рабочим механизмом и помогают согласовать вращение с условиями технологического процесса. Исполнение, передаточное отношение и присоединительные размеры проверяются по документации конкретной серии.",
+    applications: "Конвейеры, смесители, упаковочные линии и другое оборудование с механическим приводом.",
+    selection: ["Требуемый момент и скорость на выходном валу", "Режим работы и характер нагрузки", "Способ монтажа и положение установки", "Среда эксплуатации и требования к защите"],
+    image: "assets/gearbox.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "motors",
+    title: "Электродвигатели",
+    teaser: "Электрические машины для приводных систем.",
+    description: "Электродвигатель преобразует электрическую энергию во вращение и подбирается с учётом нагрузки, сети и условий установки. Техническое описание, руководства и габаритные чертежи уточняем по конкретной серии и производителю.",
+    applications: "Насосы, вентиляторы, станки, конвейеры и общепромышленные механизмы.",
+    selection: ["Мощность и требуемая частота вращения", "Параметры питающей сети", "Монтажное исполнение и размеры вала", "Условия эксплуатации и степень защиты"],
+    image: "assets/motor.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "converters-soft-starters",
+    title: "Частотные преобразователи и устройства плавного пуска",
+    teaser: "Управление разгоном и режимами электропривода.",
+    description: "Преобразователи частоты и устройства плавного пуска помогают управлять запуском электродвигателей. Подключение и выбор оборудования зависят от двигателя, сети, схемы управления и требований технологического процесса.",
+    applications: "Приводы насосов и вентиляторов, конвейерные линии и оборудование с регулируемой скоростью.",
+    selection: ["Данные электродвигателя и тип нагрузки", "Напряжение и количество фаз питания", "Нужен ли плавный пуск или регулирование скорости", "Способ управления, защиты и монтажа"],
+    image: "assets/converter.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "kipia",
+    title: "КИПиА",
+    teaser: "Контрольно-измерительные приборы и автоматика.",
+    description: "Контрольно-измерительные приборы и средства автоматизации собирают сигналы процесса, отображают измерения и участвуют в управлении оборудованием. Совместимость датчиков и контроллеров уточняется по сигналам и проектным требованиям.",
+    applications: "Контроль технологических параметров и автоматизация производственных установок.",
+    selection: ["Измеряемая величина и диапазон", "Тип выходного сигнала и интерфейс", "Условия монтажа и окружающая среда", "Требования к индикации и системе управления"],
+    image: "assets/instrument.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "switchgear",
+    title: "Щитовое оборудование",
+    teaser: "Распределение питания, коммутация и защита.",
+    description: "Щитовое оборудование объединяет аппараты коммутации, защиты и управления в электротехнической сборке. Состав и схема определяются проектом, параметрами сети и требованиями к месту установки.",
+    applications: "Вводно-распределительные узлы, шкафы управления и комплектация промышленных объектов.",
+    selection: ["Назначение и структура электрической схемы", "Параметры сети и подключаемой нагрузки", "Способ установки и габариты шкафа", "Требуемые защиты и условия окружающей среды"],
+    image: "assets/switchgear.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "electrical",
+    title: "Электротехническая продукция",
+    teaser: "Компоненты для монтажа и обслуживания систем.",
+    description: "Электротехническая продукция включает компоненты и материалы для сборки, подключения и обслуживания электрических установок. Подбор выполняется по проектной спецификации и совместимости с системой.",
+    applications: "Электромонтаж, обслуживание оборудования и комплектация производственных объектов.",
+    selection: ["Назначение и тип компонента", "Электрические параметры системы", "Способ установки и условия монтажа", "Требования проекта и документации"],
+    image: "assets/contactor.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "transmission",
+    title: "Промышленная трансмиссия",
+    teaser: "Элементы передачи вращения и механической мощности.",
+    description: "Элементы промышленной трансмиссии передают движение между валами и узлами механизма. Геометрические и нагрузочные параметры необходимо сверять с чертежом и спецификацией конкретного оборудования.",
+    applications: "Приводные линии, станки, конвейеры и механические сборки.",
+    selection: ["Тип соединения и присоединительные размеры", "Передаваемый момент и скорость", "Материал и условия работы", "Требования к точности и совместимости"],
+    image: "assets/coupling.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "lifting",
+    title: "Грузоподъёмное оборудование",
+    teaser: "Приводные и механические компоненты подъёмных систем.",
+    description: "Грузоподъёмное оборудование и его компоненты подбираются с учётом схемы подъёма, параметров груза, режима работы и требований проекта. Расчёт и безопасность конкретной установки должны подтверждаться профильной документацией.",
+    applications: "Подъёмные механизмы и транспортировка грузов на производственных площадках.",
+    selection: ["Тип механизма и условия перемещения", "Характеристики груза и режим эксплуатации", "Требования к приводной части и управлению", "Проектные ограничения и документация"],
+    image: "assets/hoist.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "pumps",
+    title: "Насосное оборудование",
+    teaser: "Насосы и агрегаты для рабочих сред и технологических линий.",
+    description: "Насосный агрегат подбирается для перемещения конкретной рабочей среды в заданном технологическом процессе. Требуемые характеристики и материалы уточняются по условиям эксплуатации и документации производителя.",
+    applications: "Системы водоснабжения, циркуляции и промышленные технологические процессы.",
+    selection: ["Рабочая среда и температура", "Требуемые расход и напор", "Условия всасывания и монтажа", "Материалы проточной части и режим работы"],
+    image: "assets/pump.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "generators",
+    title: "Дизельные и бензиновые генераторы",
+    teaser: "Автономные источники электроснабжения.",
+    description: "Генераторные установки обеспечивают автономное питание оборудования. Мощность, тип топлива, исполнение и автоматизация выбираются по характеру нагрузки и сценарию эксплуатации.",
+    applications: "Резервное и автономное электроснабжение объектов и оборудования.",
+    selection: ["Состав и режим подключаемой нагрузки", "Требуемая схема резервирования", "Тип топлива и условия эксплуатации", "Уровень автоматизации и место установки"],
+    image: "assets/generator.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  },
+  {
+    id: "household",
+    title: "Хозтовары",
+    teaser: "Практичные товары для производственных и хозяйственных нужд.",
+    description: "Хозяйственные товары помогают организовать повседневную работу и обслуживание на предприятии. Ассортимент и наличие будут уточняться по запросу и актуальным поставкам.",
+    applications: "Технические помещения, производственные площадки и хозяйственная инфраструктура.",
+    selection: ["Назначение и условия использования", "Материал и требуемый формат", "Количество и требования к поставке", "Совместимость с внутренними стандартами предприятия"],
+    image: "assets/tools.svg",
+    technicalDescription: "",
+    photos: [],
+    drawings: []
+  }
+];
+
 const products = [
   { id: "gearbox-rv063", name: "Червячный редуктор RV 063", category: "gearboxes", price: 18400, date: "2026-12-18", image: "gear", stock: true, badge: "Хит", specs: [["Тип", "Червячный"], ["Типоразмер", "063"], ["Передаточное число", "7,5–100"], ["Мощность", "до 1,5 кВт"], ["Материал корпуса", "Алюминий"]] },
   { id: "motor-air100", name: "Электродвигатель АИР 100L2", category: "motors", price: 27300, date: "2026-12-16", image: "motor", stock: true, badge: "Новинка", specs: [["Мощность", "5,5 кВт"], ["Обороты", "3000 об/мин"], ["Напряжение", "380 В"], ["Степень защиты", "IP55"], ["Монтаж", "Лапы"]] },
@@ -39,15 +175,18 @@ function prepareScrollAnimations(root = document) {
   }
 
   const revealSelector = [
-    ".hero-content > .eyebrow", ".hero-content > h1", ".hero-copy",
-    ".hero-actions", ".hero-stats > div", ".section-heading > *",
-    ".category-card", ".product-card", ".manifesto-inner > .eyebrow",
-    ".manifesto-inner > h2", ".manifesto-inner > p:not(.eyebrow)",
+    ".hero-content > h1", ".hero-copy",
+    ".hero-actions", ".hero-stats > div", ".hero-slide-copy > *", ".production-feature-copy > *",
+    ".help-layout > *", ".delivery-overview > *",
+    ".section-heading > *", ".category-card", ".category-tile", ".product-card",
+    ".manifesto-inner > h2", ".manifesto-inner > p",
     ".manifesto-inner > .button", ".benefit", ".contact-strip-inner > *",
-    ".page-hero .eyebrow", ".page-hero h1", ".page-hero .page-lead",
-    ".story-grid > *", ".stats-band-inner > *", ".values-grid article",
+    ".page-hero h1", ".page-hero .page-lead",
+    ".values-grid article",
     ".delivery-card", ".notice-card", ".faq-layout > *", ".contacts-grid > *",
-    ".product-detail > *", ".not-found > *", ".demo-note"
+    ".product-detail > *", ".not-found > *", ".demo-note",
+    ".category-detail-hero > *", ".technical-grid > *",
+    ".category-media-card", ".category-media-placeholder"
   ].join(", ");
   const reveals = [];
 
@@ -106,10 +245,107 @@ function prepareScrollAnimations(root = document) {
   });
 }
 
+function categoryLink(category) {
+  return `category.html?category=${encodeURIComponent(category.id)}`;
+}
+
+function renderCategoryDirectory() {
+  document.querySelectorAll("[data-category-grid]").forEach((grid) => {
+    grid.innerHTML = equipmentCategories.map((category, index) => `
+      <a class="category-tile" href="${categoryLink(category)}">
+        <span class="category-tile-number">${String(index + 1).padStart(2, "0")}</span>
+        <span class="category-tile-image"><img src="${category.image}" alt="" loading="lazy"></span>
+        <span class="category-tile-copy"><strong>${category.title}</strong><small>${category.teaser}</small><span class="category-tile-link">Описание, фото и чертежи</span></span>
+      </a>`).join("");
+    prepareScrollAnimations(grid);
+  });
+}
+
+function renderCategoryGallery(images, categoryTitle, label, fieldName) {
+  if (images.length) {
+    return images.map((src, index) => `<figure class="category-media-card">
+      <div class="category-media-image"><img src="${src}" alt="${categoryTitle} — ${label.toLowerCase()} ${index + 1}" loading="lazy"></div>
+      <figcaption>${label} ${String(index + 1).padStart(2, "0")}</figcaption>
+    </figure>`).join("");
+  }
+
+  const isPhotoGallery = fieldName === "photos";
+  const placeholderIcon = isPhotoGallery
+    ? `<svg class="photo-placeholder-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="5"></rect><circle cx="24" cy="25" r="4"></circle><path d="m14 47 13-13 8 8 8-8 7 13z"></path></svg>`
+    : `<svg class="drawing-placeholder-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10h22l8 8v36H18z"></path><path d="M40 10v10h9M25 30h16M25 38h16M25 46h10"></path></svg>`;
+  const slots = Array.from({ length: 3 }, (_, index) => `<figure class="category-media-card category-media-placeholder">
+    <div class="category-media-image category-media-placeholder-art">${placeholderIcon}</div>
+    <figcaption>${label} ${String(index + 1).padStart(2, "0")}</figcaption>
+  </figure>`).join("");
+  return slots;
+}
+
+function renderCategoryDetail() {
+  const host = document.querySelector("[data-category-detail]");
+  if (!host) return;
+
+  const categoryId = new URLSearchParams(location.search).get("category");
+  const category = equipmentCategories.find((item) => item.id === categoryId);
+  if (!category) {
+    host.innerHTML = `<section class="section"><div class="container not-found"><h1>Откройте <em>каталог</em></h1><p>Выберите раздел каталога на главной странице, чтобы найти нужную техническую информацию.</p><a class="button button-orange" href="index.html#directions">К каталогу </a></div></section>`;
+    return;
+  }
+
+  document.title = `${category.title} — ПриводПрофи`;
+  document.querySelector("[data-category-breadcrumb]").textContent = category.title;
+  const technicalDescription = (category.technicalDescription || "").trim();
+  const photos = renderCategoryGallery(category.photos || [], category.title, "Фото", "photos");
+  const drawings = renderCategoryGallery(category.drawings || [], category.title, "Чертёж", "drawings");
+  host.innerHTML = `
+    <section class="category-detail-hero"><div class="container category-detail-hero-inner">
+      <div class="category-detail-copy"><h1>${category.title}</h1><p class="category-detail-lead">${category.description}</p><a class="button button-orange" href="contacts.html?topic=${encodeURIComponent(category.id)}#request">Запросить консультацию </a></div>
+      <div class="category-detail-visual"><img src="${category.image}" alt="" aria-hidden="true"><span>СПРАВОЧНЫЕ МАТЕРИАЛЫ</span></div>
+    </div></section>
+    <section class="section technical-section"><div class="container technical-grid">
+      <article class="technical-overview"><h2>Техническое<br><em>описание</em></h2><p>${technicalDescription || category.description}</p><h3>Где применяется</h3><p>${category.applications}</p></article>
+      <aside class="selection-panel"><h2>Что уточнить</h2><ul>${category.selection.map((item) => `<li>${item}</li>`).join("")}</ul><p class="selection-note">Точные характеристики и совместимость сверяются по модели и документации производителя.</p></aside>
+    </div></section>
+    <section class="section drawing-section"><div class="container">
+      <div class="category-media-group"><div class="section-heading"><div><h2>Фотографии <em>оборудования</em></h2></div></div><div class="category-media-grid">${photos}</div></div>
+      <div class="category-media-group"><div class="section-heading"><div><h2>Технические <em>чертежи</em></h2></div></div><div class="category-media-grid">${drawings}</div></div>
+    </div></section>`;
+  prepareScrollAnimations(host);
+}
+
+function initHeroSlider() {
+  const slider = document.querySelector("[data-home-slider]");
+  if (!slider) return;
+
+  const slides = [...slider.querySelectorAll("[data-slide]")];
+  const dots = [...slider.querySelectorAll("[data-slide-dot]")];
+  if (slides.length < 2) return;
+
+  let activeIndex = 0;
+  const setSlide = (index) => {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === activeIndex;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+      slide.inert = !active;
+    });
+    dots.forEach((dot, dotIndex) => {
+      const active = dotIndex === activeIndex;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+  setSlide(activeIndex);
+  slider.querySelector("[data-slide-prev]").addEventListener("click", () => setSlide(activeIndex - 1));
+  slider.querySelector("[data-slide-next]").addEventListener("click", () => setSlide(activeIndex + 1));
+  dots.forEach((dot) => dot.addEventListener("click", () => setSlide(Number(dot.dataset.slideDot))));
+}
+
 function productCard(product) {
   return `<a class="product-card" href="${productUrl(product)}">
-    <div class="product-image product-image-${product.image}"><span class="product-badge">${product.badge || "В наличии"}</span><div class="product-illustration illustration-${product.image}" aria-hidden="true"></div><span class="product-arrow">↗</span></div>
-    <div class="product-card-info"><span class="product-category">${categories[product.category]}</span><h3>${product.name}</h3><div class="product-card-bottom"><strong>${money.format(product.price)} ₽</strong><span>Подробнее ↗</span></div></div>
+    <div class="product-image product-image-${product.image}"><span class="product-badge">${product.badge || "В наличии"}</span><div class="product-illustration illustration-${product.image}" aria-hidden="true"></div></div>
+    <div class="product-card-info"><span class="product-category">${categories[product.category]}</span><h3>${product.name}</h3><div class="product-card-bottom"><strong>${money.format(product.price)} ₽</strong><span>Подробнее </span></div></div>
   </a>`;
 }
 
@@ -151,14 +387,14 @@ function renderProduct() {
   if (!host) return;
   const product = products.find((item) => item.id === new URLSearchParams(location.search).get("id"));
   if (!product || !product.stock) {
-    host.innerHTML = `<div class="not-found"><p class="eyebrow"><span class="eyebrow-line"></span> Позиция не найдена</p><h1>Этого товара<br><em>нет в каталоге</em></h1><p>Возможно, ссылка устарела. Посмотрите оборудование в каталоге.</p><a class="button button-orange" href="catalog.html">Перейти в каталог <span>↗</span></a></div>`;
+    host.innerHTML = `<div class="not-found"><h1>Этого товара<br><em>нет на сайте</em></h1><p>Возможно, ссылка устарела. Посмотрите разделы каталога оборудования.</p><a class="button button-orange" href="index.html#directions">Открыть каталог </a></div>`;
     return;
   }
   document.title = `${product.name} — ПриводПрофи`;
   document.querySelector("[data-breadcrumb-product]").textContent = product.name;
   host.innerHTML = `<div class="product-detail">
     <div class="product-detail-image product-image-${product.image}"><span class="product-badge">${product.badge || "В наличии"}</span><div class="product-illustration illustration-${product.image}" aria-hidden="true"></div><span class="detail-image-caption">ПРОМЫШЛЕННОЕ ОБОРУДОВАНИЕ / ${categories[product.category].toUpperCase()}</span></div>
-    <div class="product-detail-copy"><p class="eyebrow"><span class="eyebrow-line"></span> ${categories[product.category]}</p><h1>${product.name}</h1><div class="detail-stock"><i class="stock-dot"></i> В наличии</div><div class="detail-price">${money.format(product.price)} <span>₽</span></div><p class="detail-description">Надёжное промышленное оборудование для стабильной работы вашей системы. Точную комплектацию, сроки и условия поставки подтвердит специалист.</p><button class="button button-orange buy-button" data-buy-product="${product.id}">Запросить цену / Купить <span>↗</span></button><p class="detail-help">Нужна помощь с подбором? <a href="contacts.html">Свяжитесь с нами</a></p><div class="spec-list"><h2>Характеристики</h2>${product.specs.map(([label, value]) => `<div class="spec-row"><span>${label}</span><strong>${value}</strong></div>`).join("")}</div></div>
+    <div class="product-detail-copy"><h1>${product.name}</h1><div class="detail-stock"><i class="stock-dot"></i> В наличии</div><div class="detail-price">${money.format(product.price)} <span>₽</span></div><p class="detail-description">Надёжное промышленное оборудование для стабильной работы вашей системы. Точную комплектацию, сроки и условия поставки подтвердит специалист.</p><button class="button button-orange buy-button" data-buy-product="${product.id}">Запросить цену / Купить </button><p class="detail-help">Нужна помощь с подбором? <a href="contacts.html">Свяжитесь с нами</a></p><div class="spec-list"><h2>Характеристики</h2>${product.specs.map(([label, value]) => `<div class="spec-row"><span>${label}</span><strong>${value}</strong></div>`).join("")}</div></div>
   </div>`;
   const dialog = document.querySelector("[data-request-dialog]");
   document.querySelector("[data-buy-product]").addEventListener("click", () => {
@@ -170,12 +406,21 @@ function renderProduct() {
 }
 
 function initForms() {
-  document.querySelectorAll("[data-request-form]").forEach((form) => form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const success = form.querySelector("[data-form-success]");
-    if (success) success.hidden = false;
-    form.reset();
-  }));
+  const search = new URLSearchParams(location.search);
+  const topic = equipmentCategories.find((category) => category.id === search.get("topic"));
+  document.querySelectorAll("[data-request-form]").forEach((form) => {
+    const message = form.querySelector('[name="message"]');
+    if (topic && message && !message.value) {
+      const requestType = search.get("docs") === "1" ? "Запрос технической документации" : "Консультация";
+      message.value = `${requestType} по направлению: ${topic.title}`;
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const success = form.querySelector("[data-form-success]");
+      if (success) success.hidden = false;
+      form.reset();
+    });
+  });
 }
 
 function initNavigation() {
@@ -189,9 +434,22 @@ function initNavigation() {
   });
 }
 
+function initStickyHeader() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  const updateHeader = () => header.classList.toggle("is-compact", window.scrollY > 24);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+}
+
 renderCatalog();
 renderFeatured();
 renderProduct();
+renderCategoryDirectory();
+renderCategoryDetail();
 initForms();
 initNavigation();
+initStickyHeader();
+initHeroSlider();
 prepareScrollAnimations();

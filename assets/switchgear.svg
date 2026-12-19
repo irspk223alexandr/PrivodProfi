@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Шкаф промышленной автоматики</title>
+  <defs>
+    <linearGradient id="cabinet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#747b7c"/><stop offset=".38" stop-color="#3a4041"/><stop offset="1" stop-color="#202526"/></linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#414748"/><stop offset="1" stop-color="#252a2b"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="258" rx="100" ry="12" fill="#24292a" opacity=".22"/>
+  <path d="M64 39q0-20 21-20h150q21 0 21 20v199q0 17-19 17H83q-19 0-19-17z" fill="url(#cabinet)" stroke="#8a9090" stroke-width="9"/>
+  <path d="M82 42q0-8 9-8h125q12 0 12 10v183H82z" fill="url(#door)" stroke="#24292a" stroke-width="6"/>
+  <rect x="101" y="58" width="118" height="62" rx="3" fill="#171c1d" stroke="#929897" stroke-width="5"/>
+  <rect x="112" y="69" width="31" height="39" fill="#ff672e"/>
+  <path d="M153 75h49M153 91h60M153 105h31" stroke="#727979" stroke-width="7"/>
+  <g fill="#9ba0a0"><circle cx="116" cy="151" r="12"/><circle cx="160" cy="151" r="12"/><circle cx="204" cy="151" r="12"/><circle cx="116" cy="190" r="12"/><circle cx="160" cy="190" r="12"/><circle cx="204" cy="190" r="12"/></g>
+  <circle cx="232" cy="133" r="4" fill="#ff672e"/>
+  <path d="M92 232v20h10v-20m116 0v20h10v-20" fill="#252a2b"/>
+</svg>

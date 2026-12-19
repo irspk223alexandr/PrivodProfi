@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Промышленный осевой вентилятор</title>
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#858b8b"/><stop offset=".48" stop-color="#4a5152"/><stop offset="1" stop-color="#252a2b"/></linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c0c4c1"/><stop offset="1" stop-color="#596061"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="249" rx="102" ry="12" fill="#252a2b" opacity=".19"/>
+  <rect x="52" y="26" width="216" height="208" rx="23" fill="url(#frame)" stroke="#a2a7a5" stroke-width="9"/>
+  <rect x="70" y="44" width="180" height="172" rx="16" fill="#222728" stroke="#555d5d" stroke-width="6"/>
+  <circle cx="160" cy="130" r="72" fill="#303738" stroke="#a0a5a3" stroke-width="7"/>
+  <circle cx="160" cy="130" r="58" fill="#1b2021" stroke="#666d6d" stroke-width="4"/>
+  <g fill="url(#blade)" stroke="#353b3c" stroke-width="3">
+    <path d="M158 126c-26-47-10-66 7-64 18 2 15 34-7 64z"/>
+    <path d="M164 131c47-26 66-10 64 7-2 18-34 15-64-7z"/>
+    <path d="M160 136c26 47 10 66-7 64-18-2-15-34 7-64z"/>
+    <path d="M154 131c-47 26-66 10-64-7 2-18 34-15 64 7z"/>
+  </g>
+  <circle cx="160" cy="130" r="12" fill="#ff672e" stroke="#d7dad6" stroke-width="4"/>
+  <path d="M82 235v14h22v-14m112 0v14h22v-14" fill="#343a3b"/>
+</svg>

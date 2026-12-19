@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Промышленный измерительный прибор</title>
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777d7e"/><stop offset=".48" stop-color="#3b4142"/><stop offset="1" stop-color="#202526"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8f8f4"/><stop offset="1" stop-color="#cfd4d2"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="251" rx="91" ry="13" fill="#252a2b" opacity=".22"/>
+  <path d="M143 210h34v31h-34z" fill="#555b5c" stroke="#262b2c" stroke-width="5"/>
+  <path d="M132 238h56v12h-56z" fill="#303637"/>
+  <circle cx="160" cy="117" r="87" fill="#272d2e" stroke="#838989" stroke-width="11"/>
+  <circle cx="160" cy="117" r="72" fill="url(#case)" stroke="#252a2b" stroke-width="7"/>
+  <circle cx="160" cy="117" r="57" fill="url(#face)" stroke="#515859" stroke-width="4"/>
+  <path d="M119 143a48 48 0 0 1 82-47" fill="none" stroke="#687171" stroke-width="4"/>
+  <g stroke="#677071" stroke-width="3" stroke-linecap="round">
+    <path d="m122 104-8-4"/><path d="m129 87-7-7"/><path d="m144 76-3-10"/><path d="m161 73 1-10"/>
+    <path d="m178 77 5-9"/><path d="m193 89 8-6"/><path d="m202 106 10-2"/>
+  </g>
+  <path d="m160 117 35-37" stroke="#ff672e" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="160" cy="117" r="9" fill="#343a3b" stroke="#f3f4f1" stroke-width="3"/>
+  <path d="M148 204h24v10h-24z" fill="#ff672e"/>
+</svg>

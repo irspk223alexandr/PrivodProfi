@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title">
+  <title id="title">Набор хозяйственного инструмента</title>
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#858b8b"/><stop offset=".48" stop-color="#4a5152"/><stop offset="1" stop-color="#252a2b"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="243" rx="112" ry="13" fill="#252a2b" opacity=".18"/>
+  <path d="M67 93h186v127q0 15-15 15H82q-15 0-15-15z" fill="url(#case)" stroke="#929897" stroke-width="8"/>
+  <path d="M115 92V67q0-13 14-13h62q14 0 14 13v25" fill="none" stroke="#5b6263" stroke-width="15"/>
+  <path d="M115 92V67q0-13 14-13h62q14 0 14 13v25" fill="none" stroke="#a7acaa" stroke-width="5"/>
+  <path d="M68 137h184v17H68z" fill="#272d2e"/>
+  <rect x="144" y="137" width="32" height="17" rx="4" fill="#ff672e"/>
+  <path d="M94 176h44m44 0h44" stroke="#9da3a1" stroke-width="6" stroke-linecap="round"/>
+  <path d="M103 191v13m114-13v13" stroke="#252a2b" stroke-width="7"/>
+  <path d="M147 171v32m26-32v32" stroke="#707777" stroke-width="4"/>
+  <circle cx="160" cy="219" r="4" fill="#ff672e"/>
+</svg>
