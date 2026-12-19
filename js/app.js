@@ -21,6 +21,90 @@ const products = [
 
 const money = new Intl.NumberFormat("ru-RU");
 const productUrl = (product) => `product.html?id=${encodeURIComponent(product.id)}`;
+let scrollRevealObserver;
+
+function prepareScrollAnimations(root = document) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
+  document.documentElement.classList.add("has-scroll-animations");
+  if ("IntersectionObserver" in window && !scrollRevealObserver) {
+    scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  }
+
+  const revealSelector = [
+    ".hero-content > .eyebrow", ".hero-content > h1", ".hero-copy",
+    ".hero-actions", ".hero-stats > div", ".section-heading > *",
+    ".category-card", ".product-card", ".manifesto-inner > .eyebrow",
+    ".manifesto-inner > h2", ".manifesto-inner > p:not(.eyebrow)",
+    ".manifesto-inner > .button", ".benefit", ".contact-strip-inner > *",
+    ".page-hero .eyebrow", ".page-hero h1", ".page-hero .page-lead",
+    ".story-grid > *", ".stats-band-inner > *", ".values-grid article",
+    ".delivery-card", ".notice-card", ".faq-layout > *", ".contacts-grid > *",
+    ".product-detail > *", ".not-found > *", ".demo-note"
+  ].join(", ");
+  const reveals = [];
+
+  if (root.matches?.(revealSelector)) reveals.push(root);
+  if (root.querySelectorAll) reveals.push(...root.querySelectorAll(revealSelector));
+
+  reveals.forEach((element) => {
+    if (element.classList.contains("scroll-reveal")) return;
+    element.classList.add("scroll-reveal");
+    const siblings = [...element.parentElement.children].filter((sibling) =>
+      sibling.matches(revealSelector)
+    );
+    const siblingIndex = siblings.indexOf(element);
+    element.style.setProperty("--reveal-delay", `${Math.min(siblingIndex, 5) * 80}ms`);
+
+    if (scrollRevealObserver) scrollRevealObserver.observe(element);
+    else element.classList.add("is-visible");
+  });
+
+  const headings = [];
+  if (root.matches?.("main h1, main h2")) headings.push(root);
+  if (root.querySelectorAll) headings.push(...root.querySelectorAll("main h1, main h2"));
+
+  headings.forEach((heading) => {
+    if (heading.dataset.writingReady) return;
+    heading.dataset.writingReady = "true";
+    heading.setAttribute("aria-label", heading.innerText.replace(/\s+/g, " ").trim());
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let letterIndex = 0;
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    textNodes.forEach((textNode) => {
+      const fragment = document.createDocumentFragment();
+      textNode.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part || /^\s+$/.test(part)) {
+          fragment.append(part);
+          return;
+        }
+
+        const word = document.createElement("span");
+        word.className = "writing-word";
+        word.setAttribute("aria-hidden", "true");
+        [...part].forEach((character) => {
+          const letter = document.createElement("span");
+          letter.className = "writing-letter";
+          letter.style.setProperty("--letter-delay", `${Math.min(letterIndex, 34) * 16}ms`);
+          letter.textContent = character;
+          letterIndex += 1;
+          word.append(letter);
+        });
+        fragment.append(word);
+      });
+      textNode.replaceWith(fragment);
+    });
+  });
+}
 
 function productCard(product) {
   return `<a class="product-card" href="${productUrl(product)}">
@@ -49,6 +133,7 @@ function renderCatalog() {
     empty.hidden = shown.length > 0;
     grid.hidden = shown.length === 0;
     filters.forEach((button) => button.classList.toggle("active", button.dataset.category === selected));
+    prepareScrollAnimations(grid);
   }
   filters.forEach((button) => button.addEventListener("click", () => { selected = button.dataset.category; update(); }));
   sort.addEventListener("change", update);
@@ -109,3 +194,4 @@ renderFeatured();
 renderProduct();
 initForms();
 initNavigation();
+prepareScrollAnimations();

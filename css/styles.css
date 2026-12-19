@@ -271,6 +271,28 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
 .contact-form-panel h2 { margin: 0 0 21px; font-size: 32px; }
 .contact-form-panel .request-form { gap: 14px; }
 
+.has-scroll-animations .scroll-reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1), translate .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.has-scroll-animations .scroll-reveal.is-visible { opacity: 1; translate: 0 0; }
+.has-scroll-animations .writing-word { display: inline-block; white-space: nowrap; }
+.has-scroll-animations .writing-letter {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 .36em;
+  filter: blur(3px);
+  transition: opacity .42s ease, translate .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
+  transition-delay: var(--letter-delay, 0ms);
+}
+.has-scroll-animations .scroll-reveal.is-visible .writing-letter {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+}
+
 @media (max-width: 1000px) {
   .header-inner { gap: 18px; }
   .main-nav { gap: 13px; }
@@ -378,4 +400,5 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .has-scroll-animations .scroll-reveal, .has-scroll-animations .writing-letter { opacity: 1; translate: none; filter: none; transition: none; }
 }
