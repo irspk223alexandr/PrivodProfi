@@ -287,19 +287,19 @@ function renderCategoryDetail() {
   const categoryId = new URLSearchParams(location.search).get("category");
   const category = equipmentCategories.find((item) => item.id === categoryId);
   if (!category) {
-    host.innerHTML = `<section class="section"><div class="container not-found"><h1>Откройте <em>каталог</em></h1><p>Выберите раздел каталога на главной странице, чтобы найти нужную техническую информацию.</p><a class="button button-orange" href="index.html#directions">К каталогу </a></div></section>`;
+    host.innerHTML = `<section class="category-detail-hero"><div class="container category-detail-crumbs"><div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><a href="index.html#directions">Каталог</a><span>/</span><span>Направление</span></div></div></section><section class="section"><div class="container not-found"><h1>Откройте <em>каталог</em></h1><p>Выберите раздел каталога на главной странице, чтобы найти нужную техническую информацию.</p><a class="button button-orange" href="index.html#directions">К каталогу </a></div></section>`;
     return;
   }
 
   document.title = `${category.title} — ПриводПрофи`;
-  document.querySelector("[data-category-breadcrumb]").textContent = category.title;
   const technicalDescription = (category.technicalDescription || "").trim();
   const photos = renderCategoryGallery(category.photos || [], category.title, "Фото", "photos");
   const drawings = renderCategoryGallery(category.drawings || [], category.title, "Чертёж", "drawings");
   host.innerHTML = `
-    <section class="category-detail-hero"><div class="container category-detail-hero-inner">
+    <section class="category-detail-hero">
+      <div class="container category-detail-crumbs"><div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><a href="index.html#directions">Каталог</a><span>/</span><span data-category-breadcrumb></span></div></div>
+      <div class="container category-detail-hero-inner">
       <div class="category-detail-copy"><h1>${category.title}</h1><p class="category-detail-lead">${category.description}</p><a class="button button-orange" href="contacts.html?topic=${encodeURIComponent(category.id)}#request">Запросить консультацию </a></div>
-      <div class="category-detail-visual"><img src="${category.image}" alt="" aria-hidden="true"><span>СПРАВОЧНЫЕ МАТЕРИАЛЫ</span></div>
     </div></section>
     <section class="section technical-section"><div class="container technical-grid">
       <article class="technical-overview"><h2>Техническое<br><em>описание</em></h2><p>${technicalDescription || category.description}</p><h3>Где применяется</h3><p>${category.applications}</p></article>
@@ -309,6 +309,7 @@ function renderCategoryDetail() {
       <div class="category-media-group"><div class="section-heading"><div><h2>Фотографии <em>оборудования</em></h2></div></div><div class="category-media-grid">${photos}</div></div>
       <div class="category-media-group"><div class="section-heading"><div><h2>Технические <em>чертежи</em></h2></div></div><div class="category-media-grid">${drawings}</div></div>
     </div></section>`;
+  host.querySelector("[data-category-breadcrumb]").textContent = category.title;
   prepareScrollAnimations(host);
 }
 
