@@ -15,9 +15,9 @@ const equipmentCategories = [
     description: "Приводные узлы соединяют двигатель с рабочим механизмом и помогают согласовать вращение с условиями технологического процесса. Исполнение, передаточное отношение и присоединительные размеры проверяются по документации конкретной серии.",
     applications: "Конвейеры, смесители, упаковочные линии и другое оборудование с механическим приводом.",
     selection: ["Требуемый момент и скорость на выходном валу", "Режим работы и характер нагрузки", "Способ монтажа и положение установки", "Среда эксплуатации и требования к защите"],
-    image: "assets/gearbox.svg",
+    image: "assets/catalog-motor-gearbox.avif",
     technicalDescription: "",
-    photos: [],
+    photos: ["assets/catalog-motor-gearbox.avif"],
     drawings: []
   },
   {
@@ -27,9 +27,9 @@ const equipmentCategories = [
     description: "Электродвигатель преобразует электрическую энергию во вращение и подбирается с учётом нагрузки, сети и условий установки. Техническое описание, руководства и габаритные чертежи уточняем по конкретной серии и производителю.",
     applications: "Насосы, вентиляторы, станки, конвейеры и общепромышленные механизмы.",
     selection: ["Мощность и требуемая частота вращения", "Параметры питающей сети", "Монтажное исполнение и размеры вала", "Условия эксплуатации и степень защиты"],
-    image: "assets/motor.svg",
+    image: "assets/catalog-motors.avif",
     technicalDescription: "",
-    photos: [],
+    photos: ["assets/catalog-motors.avif"],
     drawings: []
   },
   {
@@ -39,9 +39,9 @@ const equipmentCategories = [
     description: "Преобразователи частоты и устройства плавного пуска помогают управлять запуском электродвигателей. Подключение и выбор оборудования зависят от двигателя, сети, схемы управления и требований технологического процесса.",
     applications: "Приводы насосов и вентиляторов, конвейерные линии и оборудование с регулируемой скоростью.",
     selection: ["Данные электродвигателя и тип нагрузки", "Напряжение и количество фаз питания", "Нужен ли плавный пуск или регулирование скорости", "Способ управления, защиты и монтажа"],
-    image: "assets/converter.svg",
+    image: "assets/catalog-converters.avif",
     technicalDescription: "",
-    photos: [],
+    photos: ["assets/catalog-converters.avif"],
     drawings: []
   },
   {
@@ -51,9 +51,9 @@ const equipmentCategories = [
     description: "Контрольно-измерительные приборы и средства автоматизации собирают сигналы процесса, отображают измерения и участвуют в управлении оборудованием. Совместимость датчиков и контроллеров уточняется по сигналам и проектным требованиям.",
     applications: "Контроль технологических параметров и автоматизация производственных установок.",
     selection: ["Измеряемая величина и диапазон", "Тип выходного сигнала и интерфейс", "Условия монтажа и окружающая среда", "Требования к индикации и системе управления"],
-    image: "assets/instrument.svg",
+    image: "assets/catalog-automation.avif",
     technicalDescription: "",
-    photos: [],
+    photos: ["assets/catalog-automation.avif"],
     drawings: []
   },
   {
@@ -75,9 +75,9 @@ const equipmentCategories = [
     description: "Электротехническая продукция включает компоненты и материалы для сборки, подключения и обслуживания электрических установок. Подбор выполняется по проектной спецификации и совместимости с системой.",
     applications: "Электромонтаж, обслуживание оборудования и комплектация производственных объектов.",
     selection: ["Назначение и тип компонента", "Электрические параметры системы", "Способ установки и условия монтажа", "Требования проекта и документации"],
-    image: "assets/contactor.svg",
+    image: "assets/catalog-electrical.avif",
     technicalDescription: "",
-    photos: [],
+    photos: ["assets/catalog-electrical.avif"],
     drawings: []
   },
   {
@@ -87,9 +87,9 @@ const equipmentCategories = [
     description: "Элементы промышленной трансмиссии передают движение между валами и узлами механизма. Геометрические и нагрузочные параметры необходимо сверять с чертежом и спецификацией конкретного оборудования.",
     applications: "Приводные линии, станки, конвейеры и механические сборки.",
     selection: ["Тип соединения и присоединительные размеры", "Передаваемый момент и скорость", "Материал и условия работы", "Требования к точности и совместимости"],
-    image: "assets/coupling.svg",
+    image: "assets/catalog-transmission.avif",
     technicalDescription: "",
-    photos: [],
+    photos: ["assets/catalog-transmission.avif"],
     drawings: []
   },
   {
@@ -322,25 +322,116 @@ function initHeroSlider() {
   if (slides.length < 2) return;
 
   let activeIndex = 0;
-  const setSlide = (index) => {
-    activeIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, slideIndex) => {
-      const active = slideIndex === activeIndex;
-      slide.classList.toggle("is-active", active);
-      slide.setAttribute("aria-hidden", String(!active));
-      slide.inert = !active;
-    });
+  let slideAnimation = null;
+  const setSlide = (index, explicitDirection) => {
+    const nextIndex = (index + slides.length) % slides.length;
+    if (nextIndex === activeIndex) return;
+    const previousIndex = activeIndex;
+    activeIndex = nextIndex;
+    const direction = explicitDirection ?? (nextIndex > previousIndex ? 1 : -1);
+    const previousSlide = slides[previousIndex];
+    const nextSlide = slides[nextIndex];
+
+    if (slideAnimation) {
+      slideAnimation.forEach((animation) => animation.cancel());
+      slideAnimation = null;
+    }
+
+    previousSlide.classList.remove("is-active");
+    previousSlide.setAttribute("aria-hidden", "true");
+    previousSlide.inert = true;
+    nextSlide.classList.add("is-active");
+    nextSlide.setAttribute("aria-hidden", "false");
+    nextSlide.inert = false;
+
     dots.forEach((dot, dotIndex) => {
-      const active = dotIndex === activeIndex;
+      const active = dotIndex === nextIndex;
       dot.classList.toggle("is-active", active);
       if (active) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion && typeof previousSlide.animate === "function") {
+      previousSlide.style.zIndex = "1";
+      nextSlide.style.zIndex = "2";
+      slideAnimation = [
+        previousSlide.animate([
+          { opacity: 1, transform: "translateX(0)" },
+          { opacity: 0, transform: `translateX(${-direction * 100}%)` }
+        ], { duration: 520, easing: "cubic-bezier(.2,.7,.2,1)" }),
+        nextSlide.animate([
+          { opacity: 0, transform: `translateX(${direction * 100}%)` },
+          { opacity: 1, transform: "translateX(0)" }
+        ], { duration: 520, easing: "cubic-bezier(.2,.7,.2,1)" })
+      ];
+      Promise.all(slideAnimation.map((animation) => animation.finished.catch(() => {}))).then(() => {
+        previousSlide.style.zIndex = "";
+        nextSlide.style.zIndex = "";
+        slideAnimation = null;
+      });
+    }
   };
   setSlide(activeIndex);
-  slider.querySelector("[data-slide-prev]").addEventListener("click", () => setSlide(activeIndex - 1));
-  slider.querySelector("[data-slide-next]").addEventListener("click", () => setSlide(activeIndex + 1));
-  dots.forEach((dot) => dot.addEventListener("click", () => setSlide(Number(dot.dataset.slideDot))));
+  slider.querySelector("[data-slide-prev]").addEventListener("click", () => setSlide(activeIndex - 1, -1));
+  slider.querySelector("[data-slide-next]").addEventListener("click", () => setSlide(activeIndex + 1, 1));
+  dots.forEach((dot) => dot.addEventListener("click", () => {
+    const targetIndex = Number(dot.dataset.slideDot);
+    setSlide(targetIndex, targetIndex > activeIndex ? 1 : -1);
+  }));
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchDeltaX = 0;
+  let touchDeltaY = 0;
+  let swipePreview = null;
+  const resetSwipeStyles = () => {
+    slider.classList.remove("is-dragging");
+    slides.forEach((slide) => {
+      slide.classList.remove("is-swipe-preview");
+      slide.style.transform = "";
+    });
+  };
+  slider.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+    touchDeltaX = 0;
+    touchDeltaY = 0;
+  }, { passive: true });
+  slider.addEventListener("touchmove", (event) => {
+    if (event.touches.length !== 1) return;
+    touchDeltaX = event.touches[0].clientX - touchStartX;
+    touchDeltaY = event.touches[0].clientY - touchStartY;
+    if (Math.abs(touchDeltaX) <= Math.abs(touchDeltaY)) return;
+    event.preventDefault();
+    slider.classList.add("is-dragging");
+    const width = slider.clientWidth;
+    const activeSlide = slides[activeIndex];
+    activeSlide.style.transform = `translateX(${touchDeltaX}px)`;
+
+    if (swipePreview) {
+      swipePreview.classList.remove("is-swipe-preview");
+      swipePreview.style.transform = "";
+    }
+    const previewIndex = touchDeltaX < 0
+      ? (activeIndex + 1) % slides.length
+      : (activeIndex - 1 + slides.length) % slides.length;
+    swipePreview = slides[previewIndex];
+    swipePreview.classList.add("is-swipe-preview");
+    const previewOffset = touchDeltaX < 0 ? width + touchDeltaX : -width + touchDeltaX;
+    swipePreview.style.transform = `translateX(${previewOffset}px)`;
+  }, { passive: false });
+  slider.addEventListener("touchend", (event) => {
+    if (!event.changedTouches.length) return;
+    const threshold = Math.min(90, Math.max(50, slider.clientWidth * 0.18));
+    const shouldChange = Math.abs(touchDeltaX) >= threshold
+      && Math.abs(touchDeltaX) > Math.abs(touchDeltaY);
+    const direction = touchDeltaX < 0 ? 1 : -1;
+    resetSwipeStyles();
+    swipePreview = null;
+    if (shouldChange) setSlide(activeIndex + direction, direction);
+  }, { passive: true });
 }
 
 function productCard(product) {
