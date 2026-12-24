@@ -3,7 +3,14 @@ const categories = {
   "motor-gearboxes": "Мотор-редукторы",
   motors: "Электродвигатели",
   converters: "Частотные преобразователи",
-  automation: "Промышленная автоматика"
+  automation: "Промышленная автоматика",
+  switchgear: "Щитовое оборудование",
+  electrical: "Электротехническая продукция",
+  transmission: "Промышленная трансмиссия",
+  lifting: "Грузоподъёмное оборудование",
+  pumps: "Насосное оборудование",
+  generators: "Генераторы",
+  household: "Хозтовары"
 };
 
 const catalogCategoryByProductCategory = {
@@ -11,7 +18,14 @@ const catalogCategoryByProductCategory = {
   "motor-gearboxes": "drives",
   motors: "motors",
   converters: "converters-soft-starters",
-  automation: "kipia"
+  automation: "kipia",
+  switchgear: "switchgear",
+  electrical: "electrical",
+  transmission: "transmission",
+  lifting: "lifting",
+  pumps: "pumps",
+  generators: "generators",
+  household: "household"
 };
 
 // Add technicalDescription, photos and drawings here for each catalog category.
@@ -151,78 +165,40 @@ const equipmentCategories = [
 ];
 
 const products = [
-  { id: "gearbox-rv063", name: "Червячный редуктор RV 063", category: "gearboxes", manufacturer: "Редукторика", productType: "Червячный редуктор", reducerType: "Червячный", price: 18400, date: "2026-12-18", image: "gear", stock: true, badge: "Хит", specs: [["Тип", "Червячный"], ["Типоразмер", "063"], ["Передаточное число", "7,5–100"], ["Мощность", "до 1,5 кВт"], ["Материал корпуса", "Алюминий"]] },
-  { id: "motor-air100", name: "Электродвигатель АИР 100L2", category: "motors", manufacturer: "МоторФорм", productType: "Асинхронный электродвигатель", reducerType: "Не редуктор", price: 27300, date: "2026-12-16", image: "motor", stock: true, badge: "Новинка", specs: [["Мощность", "5,5 кВт"], ["Обороты", "3000 об/мин"], ["Напряжение", "380 В"], ["Степень защиты", "IP55"], ["Монтаж", "Лапы"]] },
-  { id: "converter-vd100", name: "Преобразователь частоты VD100", category: "converters", manufacturer: "ВекторПривод", productType: "Преобразователь частоты", reducerType: "Не редуктор", price: 32800, date: "2026-12-13", image: "drive", stock: true, badge: "", specs: [["Мощность", "4 кВт"], ["Питание", "3 фазы, 380 В"], ["Диапазон частот", "0–400 Гц"], ["Степень защиты", "IP20"], ["Управление", "Векторное"]] },
+  { id: "gearbox-rv063", name: "Червячный редуктор RV 063", category: "gearboxes", manufacturer: "АльтаПривод", productType: "Червячный редуктор", reducerType: "Червячный", price: 18400, date: "2026-12-18", image: "gear", stock: true, badge: "Хит", specs: [["Тип", "Червячный"], ["Типоразмер", "063"], ["Передаточное число", "7,5–100"], ["Мощность", "до 1,5 кВт"], ["Материал корпуса", "Алюминий"]] },
+  { id: "motor-air100", name: "Электродвигатель АИР 100L2", category: "motors", manufacturer: "АльтаПривод", productType: "Асинхронный электродвигатель", reducerType: "Не редуктор", price: 27300, date: "2026-12-16", image: "motor", stock: true, badge: "Новинка", specs: [["Мощность", "5,5 кВт"], ["Обороты", "3000 об/мин"], ["Напряжение", "380 В"], ["Степень защиты", "IP55"], ["Монтаж", "Лапы"]] },
+  { id: "converter-vd100", name: "Преобразователь частоты VD100", category: "converters", manufacturer: "АльтаПривод", productType: "Преобразователь частоты", reducerType: "Не редуктор", price: 32800, date: "2026-12-13", image: "drive", stock: true, badge: "", specs: [["Мощность", "4 кВт"], ["Питание", "3 фазы, 380 В"], ["Диапазон частот", "0–400 Гц"], ["Степень защиты", "IP20"], ["Управление", "Векторное"]] },
   { id: "motor-gearbox-mr50", name: "Мотор-редуктор MR 50", category: "motor-gearboxes", manufacturer: "АльтаПривод", productType: "Червячный мотор-редуктор", reducerType: "Червячный", price: 41200, date: "2026-12-10", image: "motor", stock: true, badge: "", specs: [["Тип", "Червячный мотор-редуктор"], ["Мощность", "0,37 кВт"], ["Передаточное число", "10–100"], ["Напряжение", "380 В"], ["Монтаж", "Фланец"]] },
-  { id: "contactor-km25", name: "Контактор КМ-25", category: "automation", manufacturer: "ТехноСфера", productType: "Контактор", reducerType: "Не редуктор", price: 3850, date: "2026-12-08", image: "control", stock: true, badge: "В наличии", specs: [["Номинальный ток", "25 А"], ["Катушка", "220 В AC"], ["Количество полюсов", "3"], ["Монтаж", "DIN-рейка / панель"], ["Серия", "КМ"]] },
-  { id: "gearbox-cmrv040", name: "Червячный редуктор CMRV 040", category: "gearboxes", manufacturer: "Редукторика", productType: "Червячный редуктор", reducerType: "Червячный", price: 12600, date: "2026-12-04", image: "gear", stock: true, badge: "", specs: [["Тип", "Червячный"], ["Типоразмер", "040"], ["Передаточное число", "7,5–100"], ["Мощность", "до 0,75 кВт"], ["Материал корпуса", "Алюминий"]] },
-  { id: "motor-air90", name: "Электродвигатель АИР 90L4", category: "motors", manufacturer: "МоторФорм", productType: "Асинхронный электродвигатель", reducerType: "Не редуктор", price: 19800, date: "2026-11-29", image: "motor", stock: true, badge: "", specs: [["Мощность", "1,5 кВт"], ["Обороты", "1500 об/мин"], ["Напряжение", "380 В"], ["Степень защиты", "IP55"], ["Монтаж", "Лапы"]] },
-  { id: "converter-vd200", name: "Преобразователь частоты VD200", category: "converters", manufacturer: "ВекторПривод", productType: "Преобразователь частоты", reducerType: "Не редуктор", price: 46700, date: "2026-11-24", image: "drive", stock: true, badge: "", specs: [["Мощность", "7,5 кВт"], ["Питание", "3 фазы, 380 В"], ["Диапазон частот", "0–400 Гц"], ["Степень защиты", "IP20"], ["Управление", "Векторное"]] },
-  { id: "motor-gearbox-mr70", name: "Мотор-редуктор MR 70", category: "motor-gearboxes", manufacturer: "АльтаПривод", productType: "Червячный мотор-редуктор", reducerType: "Червячный", price: 53800, date: "2026-11-20", image: "motor", stock: true, badge: "", specs: [["Тип", "Червячный мотор-редуктор"], ["Мощность", "0,75 кВт"], ["Передаточное число", "10–100"], ["Напряжение", "380 В"], ["Монтаж", "Фланец"]] },
-  { id: "relay-rk4", name: "Реле контроля фаз RK-4", category: "automation", manufacturer: "ТехноСфера", productType: "Реле контроля фаз", reducerType: "Не редуктор", price: 4950, date: "2026-11-14", image: "control", stock: true, badge: "", specs: [["Контроль", "Обрыв и чередование фаз"], ["Питание", "3 × 400 В"], ["Монтаж", "DIN-рейка"], ["Контакты", "1 переключающий"], ["Серия", "RK"]] }
+  { id: "contactor-km25", name: "Контактор КМ-25", category: "automation", manufacturer: "АльтаПривод", productType: "Контактор", reducerType: "Не редуктор", price: 3850, date: "2026-12-08", image: "control", stock: true, badge: "В наличии", specs: [["Номинальный ток", "25 А"], ["Катушка", "220 В AC"], ["Количество полюсов", "3"], ["Монтаж", "DIN-рейка / панель"], ["Серия", "КМ"]] },
+  { id: "switchgear-va4729", name: "Автоматический выключатель ВА47-29", category: "switchgear", manufacturer: "АльтаПривод", productType: "Автоматический выключатель", reducerType: "Не редуктор", price: 1850, date: "2026-12-07", image: "control", stock: true, badge: "", specs: [["Номинальный ток", "16 А"], ["Количество полюсов", "3"], ["Характеристика", "C"], ["Монтаж", "DIN-рейка"], ["Отключающая способность", "4,5 кА"]] },
+  { id: "electrical-gland-m20", name: "Кабельный ввод M20", category: "electrical", manufacturer: "АльтаПривод", productType: "Кабельный ввод", reducerType: "Не редуктор", price: 320, date: "2026-12-06", image: "control", stock: true, badge: "", specs: [["Резьба", "M20 × 1,5"], ["Диаметр кабеля", "6–12 мм"], ["Материал", "Полиамид"], ["Степень защиты", "IP68"], ["Температура", "−40…+100 °C"]] },
+  { id: "transmission-coupling-24", name: "Муфта упругая ROTEX 24", category: "transmission", manufacturer: "АльтаПривод", productType: "Упругая муфта", reducerType: "Не редуктор", price: 2850, date: "2026-12-05", image: "gear", stock: true, badge: "", specs: [["Типоразмер", "24"], ["Материал вставки", "Эластомер"], ["Диаметр вала", "до 24 мм"], ["Тип соединения", "Вал-вал"], ["Назначение", "Передача вращения"]] },
+  { id: "lifting-hoist-025", name: "Таль электрическая ТЭ 0,25", category: "lifting", manufacturer: "АльтаПривод", productType: "Таль электрическая", reducerType: "Не редуктор", price: 28400, date: "2026-12-04", image: "motor", stock: true, badge: "", specs: [["Грузоподъёмность", "250 кг"], ["Высота подъёма", "6 м"], ["Мощность двигателя", "0,45 кВт"], ["Скорость подъёма", "8 м/мин"], ["Питание", "380 В"]] },
+  { id: "pump-cm32-125", name: "Насос центробежный КМ 32-125", category: "pumps", manufacturer: "АльтаПривод", productType: "Центробежный насос", reducerType: "Не редуктор", price: 21800, date: "2026-12-03", image: "motor", stock: true, badge: "", specs: [["Подача", "до 12 м³/ч"], ["Напор", "до 20 м"], ["Мощность", "1,5 кВт"], ["Рабочая среда", "Вода"], ["Подключение", "380 В"]] },
+  { id: "generator-benzine-3kw", name: "Бензиновый генератор 3 кВт", category: "generators", manufacturer: "АльтаПривод", productType: "Бензиновый генератор", reducerType: "Не редуктор", price: 32900, date: "2026-12-02", image: "control", stock: true, badge: "", specs: [["Номинальная мощность", "2,8 кВт"], ["Максимальная мощность", "3 кВт"], ["Топливо", "Бензин"], ["Запуск", "Ручной"], ["Напряжение", "220 В"]] },
+  { id: "household-toolkit-108", name: "Набор слесарного инструмента 108 предметов", category: "household", manufacturer: "АльтаПривод", productType: "Слесарный инструмент", reducerType: "Не редуктор", price: 5900, date: "2026-12-01", image: "control", stock: true, badge: "", specs: [["Количество предметов", "108"], ["Материал", "Сталь"], ["Комплектация", "Ключи, головки, отвёртки"], ["Формат", "Набор в кейсе"], ["Назначение", "Монтаж и обслуживание"]] }
 ];
 
-const demoManufacturers = [
-  { id: "alta-drive", name: "АльтаПривод" },
-  { id: "vector-drive", name: "ВекторПривод" },
-  { id: "motorform", name: "МоторФорм" },
-  { id: "reductorica", name: "Редукторика" },
-  { id: "technosphere", name: "ТехноСфера" }
-];
-
-const demoCategoryProducts = {
-  gearboxes: [
-    { model: "WG40", name: "Червячный редуктор", type: "Червячный", price: 14500, specs: [["Тип", "Червячный"], ["Передаточное число", "7,5–100"], ["Корпус", "Алюминий"]] },
-    { model: "C80", name: "Цилиндрический редуктор", type: "Цилиндрический", price: 29800, specs: [["Тип", "Цилиндрический"], ["Передаточное число", "5–80"], ["Корпус", "Чугун"]] },
-    { model: "B100", name: "Конический редуктор", type: "Конический", price: 36200, specs: [["Тип", "Конический"], ["Передаточное число", "5–60"], ["Корпус", "Чугун"]] }
-  ],
-  "motor-gearboxes": [
-    { model: "MW40", name: "Червячный мотор-редуктор", type: "Червячный", price: 27900, specs: [["Тип", "Червячный"], ["Мощность", "0,37 кВт"], ["Монтаж", "Фланец"]] },
-    { model: "MC80", name: "Цилиндрический мотор-редуктор", type: "Цилиндрический", price: 41800, specs: [["Тип", "Цилиндрический"], ["Мощность", "0,75 кВт"], ["Монтаж", "Лапы"]] },
-    { model: "MB100", name: "Конический мотор-редуктор", type: "Конический", price: 52600, specs: [["Тип", "Конический"], ["Мощность", "1,5 кВт"], ["Монтаж", "Фланец"]] }
-  ],
-  motors: [
-    { model: "M80S2", name: "Электродвигатель", productType: "Асинхронный электродвигатель", type: "Не редуктор", price: 14900, specs: [["Мощность", "1,5 кВт"], ["Обороты", "3000 об/мин"], ["Защита", "IP55"]] },
-    { model: "M90L4", name: "Электродвигатель", productType: "Асинхронный электродвигатель", type: "Не редуктор", price: 19700, specs: [["Мощность", "1,5 кВт"], ["Обороты", "1500 об/мин"], ["Защита", "IP55"]] },
-    { model: "M100L2", name: "Электродвигатель", productType: "Асинхронный электродвигатель", type: "Не редуктор", price: 28400, specs: [["Мощность", "5,5 кВт"], ["Обороты", "3000 об/мин"], ["Защита", "IP55"]] }
-  ],
-  converters: [
-    { model: "FC2", name: "Преобразователь частоты", type: "Не редуктор", price: 18700, specs: [["Мощность", "2,2 кВт"], ["Питание", "220 В"], ["Управление", "Векторное"]] },
-    { model: "FC5", name: "Преобразователь частоты", type: "Не редуктор", price: 31600, specs: [["Мощность", "5,5 кВт"], ["Питание", "380 В"], ["Управление", "Векторное"]] },
-    { model: "FC11", name: "Преобразователь частоты", type: "Не редуктор", price: 47900, specs: [["Мощность", "11 кВт"], ["Питание", "380 В"], ["Управление", "Векторное"]] }
-  ],
-  automation: [
-    { model: "KM25", name: "Контактор", type: "Не редуктор", price: 3200, specs: [["Номинальный ток", "25 А"], ["Катушка", "220 В AC"], ["Полюса", "3"]] },
-    { model: "RK4", name: "Реле контроля фаз", type: "Не редуктор", price: 4600, specs: [["Контроль", "Обрыв и чередование фаз"], ["Питание", "3 × 400 В"], ["Монтаж", "DIN-рейка"]] },
-    { model: "BU3", name: "Блок управления приводом", type: "Не редуктор", price: 12800, specs: [["Входы", "3 цифровых"], ["Питание", "24 В DC"], ["Монтаж", "DIN-рейка"]] }
-  ]
-};
-
-demoManufacturers.forEach((manufacturer, manufacturerIndex) => {
-  Object.entries(demoCategoryProducts).forEach(([category, variants]) => {
-    variants.forEach((variant, variantIndex) => {
-      const model = `${manufacturer.id}-${variant.model.toLowerCase()}`;
-      products.push({
-        id: `demo-${model}`,
-        name: `${variant.name} ${manufacturer.name} ${variant.model}`,
-        category,
-        manufacturer: manufacturer.name,
-        productType: variant.productType || variant.name,
-        reducerType: variant.type,
-        price: variant.price + manufacturerIndex * 900 + variantIndex * 650,
-        date: "2026-12-01",
-        image: category === "gearboxes" ? "gear" : category === "motor-gearboxes" || category === "motors" ? "motor" : category === "converters" ? "drive" : "control",
-        stock: true,
-        badge: "",
-        specs: [["Модель", variant.model], ...variant.specs]
-      });
-    });
-  });
-});
+products.push(...products.map((product) => ({
+  ...product,
+  id: `${product.id}-vector`,
+  manufacturer: "ВекторПривод"
+})));
 
 const money = new Intl.NumberFormat("ru-RU");
 const productUrl = (product) => `product.html?id=${encodeURIComponent(product.id)}`;
+const productCountLabel = (count) => {
+  const lastTwoDigits = count % 100;
+  const lastDigit = count % 10;
+  const word = lastTwoDigits >= 11 && lastTwoDigits <= 14
+    ? "товаров"
+    : lastDigit === 1
+      ? "товар"
+      : lastDigit >= 2 && lastDigit <= 4
+        ? "товара"
+        : "товаров";
+  return `${count} ${word}`;
+};
 let scrollRevealObserver;
 
 function prepareScrollAnimations(root = document) {
@@ -243,7 +219,7 @@ function prepareScrollAnimations(root = document) {
   const revealSelector = [
     ".hero-content > h1", ".hero-copy",
     ".hero-actions", ".hero-stats > div", ".hero-slide-copy > *", ".production-feature-copy > *",
-    ".help-layout > *", ".delivery-overview > *",
+    ".help-layout > .faq-list", ".help-faq details", ".delivery-overview > *",
     ".section-heading > *", ".category-card", ".category-tile",
     ".manifesto-inner > h2", ".manifesto-inner > p",
     ".manifesto-inner > .button", ".benefit", ".contact-strip-inner > *",
@@ -312,7 +288,7 @@ function prepareScrollAnimations(root = document) {
 }
 
 function categoryLink(category) {
-  return "catalog.html";
+  return `catalog.html?category=${encodeURIComponent(category.id)}`;
 }
 
 function renderCategoryDirectory() {
@@ -377,6 +353,56 @@ function renderCategoryDetail() {
     </div></section>`;
   host.querySelector("[data-category-breadcrumb]").textContent = category.title;
   prepareScrollAnimations(host);
+}
+
+function initHelpFaq() {
+  const faq = document.querySelector(".help-faq");
+  if (!faq) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  faq.querySelectorAll("details").forEach((details) => {
+    const summary = details.querySelector("summary");
+    const answer = details.querySelector(".help-faq-answer");
+    if (!summary || !answer) return;
+
+    let animation = null;
+    const animateAnswer = (opening) => {
+      const startHeight = details.open ? answer.getBoundingClientRect().height : 0;
+      animation?.cancel();
+      animation = null;
+
+      if (opening) {
+        details.classList.remove("is-closing");
+        details.open = true;
+      } else {
+        details.classList.add("is-closing");
+      }
+
+      if (reducedMotion || typeof answer.animate !== "function") {
+        details.open = opening;
+        details.classList.remove("is-closing");
+        answer.style.height = "";
+        return;
+      }
+
+      const endHeight = opening ? answer.scrollHeight : 0;
+      animation = answer.animate([
+        { height: `${startHeight}px`, opacity: startHeight ? 1 : 0 },
+        { height: `${endHeight}px`, opacity: opening ? 1 : 0 }
+      ], { duration: 750, easing: "cubic-bezier(.2,.7,.2,1)" });
+      animation.onfinish = () => {
+        if (!opening) details.open = false;
+        details.classList.remove("is-closing");
+        answer.style.height = "";
+        animation = null;
+      };
+    };
+
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      animateAnswer(!details.open || details.classList.contains("is-closing"));
+    });
+  });
 }
 
 function initHeroSlider() {
@@ -503,7 +529,7 @@ function initHeroSlider() {
 function productCard(product) {
   return `<a class="product-card" href="${productUrl(product)}">
     <div class="product-image product-image-${product.image}"><span class="product-badge">${product.badge || "В наличии"}</span><div class="product-illustration illustration-${product.image}" aria-hidden="true"></div></div>
-    <div class="product-card-info"><span class="product-category">${categories[product.category]}</span><h3>${product.name}</h3><div class="product-card-bottom"><strong>${money.format(product.price)} ₽</strong><span>Подробнее </span></div></div>
+    <div class="product-card-info"><span class="product-category">${categories[product.category]}</span><span class="product-manufacturer">${product.manufacturer}</span><h3>${product.name}</h3><div class="product-card-bottom"><strong>${money.format(product.price)} ₽</strong><span>Подробнее </span></div></div>
   </a>`;
 }
 
@@ -523,7 +549,7 @@ function renderCatalog() {
     else if (sort.value === "price-desc") shown.sort((a, b) => b.price - a.price);
     else shown.sort((a, b) => b.date.localeCompare(a.date));
     grid.innerHTML = shown.map(productCard).join("");
-    count.textContent = `${shown.length} ${shown.length === 1 ? "товар" : shown.length < 5 ? "товара" : "товаров"}`;
+    count.textContent = productCountLabel(shown.length);
     empty.hidden = shown.length > 0;
     grid.hidden = shown.length === 0;
     filters.forEach((button) => button.classList.toggle("active", button.dataset.category === selected));
@@ -543,7 +569,6 @@ function renderFeatured() {
 function renderFullCatalog() {
   const grid = document.querySelector("[data-full-catalog-products]");
   if (!grid) return;
-  const sidebar = document.querySelector(".catalog-sidebar");
 
   const search = document.querySelector("[data-catalog-search]");
   const sort = document.querySelector("[data-catalog-sort]");
@@ -598,6 +623,11 @@ function renderFullCatalog() {
     type: { title: "Тип", host: typeFilters, toggle: typeToggle, name: "catalog-type", options: () => getAvailableTypes(selectedValues(categoryFilters)).map((value) => [value, value]) }
   };
   let activeMobileFilter = null;
+  const requestedCategories = [...new Set(new URLSearchParams(location.search).getAll("category"))]
+    .filter((value) => categoryOptions.some(([option]) => option === value));
+  if (requestedCategories.length) {
+    renderFilterOptions(categoryFilters, categoryToggle, "catalog-category", categoryOptions, requestedCategories, false);
+  }
 
   const renderMobileFilterSheet = (filter) => {
     activeMobileFilter = filter;
@@ -633,14 +663,25 @@ function renderFullCatalog() {
       renderFilterOptions(config.host, config.toggle, config.name, config.options(), selected, true);
       update();
     }
-    if (closeSheet && mobileFilterSheet.open) mobileFilterSheet.close();
+    if (closeSheet && mobileFilterSheet.open) closeMobileFilterSheet();
   };
   let sheetDragStartY = null;
+  let sheetCloseTimer = null;
   const resetSheetDrag = () => {
     sheetDragStartY = null;
     mobileFilterSheet.classList.remove("is-dragging");
     mobileFilterSheet.style.removeProperty("--sheet-drag-offset");
     mobileFilterSheet.style.removeProperty("--sheet-backdrop-opacity");
+  };
+  const closeMobileFilterSheet = () => {
+    if (!mobileFilterSheet.open) return;
+    mobileFilterSheet.classList.add("is-closing");
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240;
+    window.clearTimeout(sheetCloseTimer);
+    sheetCloseTimer = window.setTimeout(() => {
+      mobileFilterSheet.classList.remove("is-closing");
+      mobileFilterSheet.close();
+    }, delay);
   };
   mobileFilterDrag.addEventListener("pointerdown", (event) => {
     if (event.target.closest("button")) return;
@@ -661,11 +702,19 @@ function renderFullCatalog() {
     if (sheetDragStartY === null) return;
     const shouldClose = event.clientY - sheetDragStartY >= Math.max(90, mobileFilterSheet.offsetHeight * 0.2);
     sheetDragStartY = null;
-    if (shouldClose) mobileFilterSheet.close();
+    if (shouldClose) closeMobileFilterSheet();
     else resetSheetDrag();
   });
   mobileFilterDrag.addEventListener("pointercancel", resetSheetDrag);
-  mobileFilterSheet.addEventListener("close", resetSheetDrag);
+  mobileFilterSheet.addEventListener("close", () => {
+    window.clearTimeout(sheetCloseTimer);
+    mobileFilterSheet.classList.remove("is-closing");
+    resetSheetDrag();
+  });
+  mobileFilterSheet.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeMobileFilterSheet();
+  });
 
   const reset = () => {
     search.value = "";
@@ -699,8 +748,13 @@ function renderFullCatalog() {
     else if (sort.value === "newest") shown.sort((a, b) => b.date.localeCompare(a.date));
     else shown.sort((a, b) => Number(Boolean(b.badge)) - Number(Boolean(a.badge)) || b.date.localeCompare(a.date));
 
+    const url = new URL(location.href);
+    url.searchParams.delete("category");
+    selectedCategories.forEach((category) => url.searchParams.append("category", category));
+    history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
+
     grid.innerHTML = shown.map(productCard).join("");
-    count.textContent = `${shown.length} ${shown.length === 1 ? "товар" : shown.length < 5 ? "товара" : "товаров"}`;
+    count.textContent = productCountLabel(shown.length);
     empty.hidden = shown.length > 0;
     grid.hidden = shown.length === 0;
     document.querySelectorAll("[data-mobile-filter-count]").forEach((badge) => {
@@ -733,10 +787,11 @@ function renderFullCatalog() {
   document.querySelectorAll("[data-mobile-filter]").forEach((button) => {
     button.addEventListener("click", () => {
       renderMobileFilterSheet(button.dataset.mobileFilter);
+      mobileFilterSheet.classList.remove("is-closing");
       mobileFilterSheet.showModal();
     });
   });
-  document.querySelector("[data-mobile-filter-close]").addEventListener("click", () => mobileFilterSheet.close());
+  document.querySelector("[data-mobile-filter-close]").addEventListener("click", closeMobileFilterSheet);
   document.querySelector("[data-mobile-filter-apply]").addEventListener("click", () => applyMobileFilter());
   document.querySelector("[data-mobile-filter-reset]").addEventListener("click", () => {
     mobileFilterOptions.querySelectorAll("input").forEach((input) => { input.checked = false; });
@@ -749,33 +804,9 @@ function renderFullCatalog() {
     }
   });
   mobileFilterSheet.addEventListener("click", (event) => {
-    if (event.target === mobileFilterSheet) mobileFilterSheet.close();
+    if (event.target === mobileFilterSheet) closeMobileFilterSheet();
   });
   update();
-  initDirectionalCatalogSidebar(sidebar);
-}
-
-function initDirectionalCatalogSidebar(sidebar) {
-  if (!sidebar) return;
-
-  let previousScrollY = window.scrollY;
-  let direction = "up";
-  const updateOffset = () => {
-    const bottomOffset = Math.max(20, window.innerHeight - sidebar.getBoundingClientRect().height - 20);
-    sidebar.style.top = `${direction === "down" ? bottomOffset : 20}px`;
-  };
-  const updateDirection = () => {
-    const currentScrollY = window.scrollY;
-    if (currentScrollY !== previousScrollY) {
-      direction = currentScrollY > previousScrollY ? "down" : "up";
-      previousScrollY = currentScrollY;
-    }
-    updateOffset();
-  };
-
-  updateOffset();
-  window.addEventListener("scroll", updateDirection, { passive: true });
-  window.addEventListener("resize", updateOffset);
 }
 
 function productGalleryMarkup(product) {
@@ -868,7 +899,7 @@ function renderProduct() {
   document.querySelector("[data-breadcrumb-product]").textContent = product.name;
   host.innerHTML = `<div class="product-detail">
     ${productGalleryMarkup(product)}
-    <div class="product-detail-copy"><h1>${product.name}</h1><div class="detail-stock"><i class="stock-dot"></i> В наличии</div><div class="detail-price">${money.format(product.price)} <span>₽</span></div><p class="detail-description">Надёжное промышленное оборудование для стабильной работы вашей системы. Точную комплектацию, сроки и условия поставки подтвердит специалист.</p><button class="button button-orange buy-button" data-buy-product="${product.id}">Купить</button><p class="detail-help">Нужна помощь с подбором? <a href="contacts.html">Свяжитесь с нами</a></p><div class="spec-list"><h2>Характеристики</h2>${product.specs.map(([label, value]) => `<div class="spec-row"><span>${label}</span><strong>${value}</strong></div>`).join("")}</div></div>
+    <div class="product-detail-copy"><h1>${product.name}</h1><p class="detail-manufacturer">Производитель: ${product.manufacturer}</p><div class="detail-stock"><i class="stock-dot"></i> В наличии</div><div class="detail-price">${money.format(product.price)} <span>₽</span></div><p class="detail-description">Надёжное промышленное оборудование для стабильной работы вашей системы. Точную комплектацию, сроки и условия поставки подтвердит специалист.</p><button class="button button-orange buy-button" data-buy-product="${product.id}">Купить</button><p class="detail-help">Нужна помощь с подбором? <a href="contacts.html">Свяжитесь с нами</a></p><div class="spec-list"><h2>Характеристики</h2>${product.specs.map(([label, value]) => `<div class="spec-row"><span>${label}</span><strong>${value}</strong></div>`).join("")}</div></div>
   </div>${productMediaPlaceholders(product)}`;
   initProductGallery(host, host.querySelectorAll("[data-gallery-slide]").length);
   const dialog = document.querySelector("[data-request-dialog]");
@@ -880,33 +911,121 @@ function renderProduct() {
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 }
 
+function bindRequestForm(form, topic, requestType = "Консультация") {
+  const message = form.querySelector('[name="message"]');
+  if (topic && message && !message.value) {
+    message.value = `${requestType} по направлению: ${topic.title}`;
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const success = form.querySelector("[data-form-success]");
+    if (success) success.hidden = false;
+    form.reset();
+  });
+}
+
 function initForms() {
   const search = new URLSearchParams(location.search);
   const topic = equipmentCategories.find((category) => category.id === search.get("topic"));
+  const requestType = search.get("docs") === "1" ? "Запрос технической документации" : "Консультация";
   document.querySelectorAll("[data-request-form]").forEach((form) => {
+    bindRequestForm(form, topic, requestType);
+  });
+}
+
+function initContactRequestDialog() {
+  if (location.pathname.toLocaleLowerCase("ru").endsWith("/contacts.html")) return;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "request-dialog contact-request-dialog";
+  dialog.setAttribute("aria-labelledby", "contact-dialog-title");
+  dialog.innerHTML = `
+    <button type="button" class="dialog-close" data-contact-dialog-close aria-label="Закрыть">×</button>
+    <h2 id="contact-dialog-title">Оставьте <em>запрос</em></h2>
+    <form class="request-form" data-request-form>
+      <label>Ваше имя<input name="name" autocomplete="name" required placeholder="Как к вам обращаться?"></label>
+      <label>Телефон или e-mail для ответа<input name="contact" autocomplete="email" required placeholder="Укажите способ связи"></label>
+      <label>Что нужно подобрать?<textarea name="message" rows="4" placeholder="Оборудование, модель и условия работы"></textarea></label>
+      <button class="button button-orange" type="submit">Подготовить запрос</button>
+      <p class="form-success" data-form-success hidden>Спасибо! Заявка подготовлена. Свяжитесь с нами по телефону или почте, чтобы передать её менеджеру.</p>
+    </form>`;
+  document.body.append(dialog);
+  const form = dialog.querySelector("[data-request-form]");
+  bindRequestForm(form);
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !link.matches(".header-cta, .button") || link.closest(".main-nav, .footer-nav, .footer-bottom")) return;
+    const target = new URL(link.href, location.href);
+    if (!target.pathname.toLocaleLowerCase("ru").endsWith("/contacts.html")) return;
+    event.preventDefault();
+
+    const topicId = target.searchParams.get("topic");
+    const topic = equipmentCategories.find((category) => category.id === topicId);
     const message = form.querySelector('[name="message"]');
     if (topic && message && !message.value) {
-      const requestType = search.get("docs") === "1" ? "Запрос технической документации" : "Консультация";
-      message.value = `${requestType} по направлению: ${topic.title}`;
+      message.value = `${target.searchParams.get("docs") === "1" ? "Запрос технической документации" : "Консультация"} по направлению: ${topic.title}`;
     }
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const success = form.querySelector("[data-form-success]");
-      if (success) success.hidden = false;
-      form.reset();
-    });
+    dialog.showModal();
   });
+  dialog.querySelector("[data-contact-dialog-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+function initPreloader() {
+  const preloader = document.createElement("div");
+  preloader.className = "site-preloader";
+  preloader.setAttribute("aria-hidden", "true");
+  preloader.innerHTML = '<span class="site-preloader-spinner"></span>';
+  document.body.prepend(preloader);
+
+  let hideTimer;
+  let hidden = false;
+  const hide = () => {
+    hidden = true;
+    window.clearTimeout(hideTimer);
+    preloader.classList.remove("is-visible");
+    window.setTimeout(() => preloader.remove(), 220);
+  };
+  requestAnimationFrame(() => {
+    if (!hidden) preloader.classList.add("is-visible");
+  });
+  window.addEventListener("load", hide, { once: true });
+  hideTimer = window.setTimeout(hide, 10000);
+  if (document.readyState === "complete") hide();
 }
 
 function initNavigation() {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
   if (!toggle || !nav) return;
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
+
+  const mobileMenu = window.matchMedia("(max-width: 720px)");
+  const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
     nav.classList.toggle("is-open", open);
+    nav.inert = mobileMenu.matches && !open;
+    nav.setAttribute("aria-hidden", String(mobileMenu.matches && !open));
+  };
+  setOpen(false);
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a") && mobileMenu.matches) setOpen(false);
   });
+  document.addEventListener("click", (event) => {
+    if (mobileMenu.matches && toggle.getAttribute("aria-expanded") === "true"
+      && !event.target.closest(".site-header")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu.matches && toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  mobileMenu.addEventListener("change", () => setOpen(false));
 }
 
 function initStickyHeader() {
@@ -931,6 +1050,7 @@ function initBackToTop() {
   updateButton();
 }
 
+initPreloader();
 renderCatalog();
 renderFullCatalog();
 renderFeatured();
@@ -938,8 +1058,10 @@ renderProduct();
 renderCategoryDirectory();
 renderCategoryDetail();
 initForms();
+initContactRequestDialog();
 initNavigation();
 initStickyHeader();
 initBackToTop();
 initHeroSlider();
+initHelpFaq();
 prepareScrollAnimations();
