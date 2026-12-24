@@ -224,6 +224,7 @@ function prepareScrollAnimations(root = document) {
     ".manifesto-inner > h2", ".manifesto-inner > p",
     ".manifesto-inner > .button", ".benefit", ".contact-strip-inner > *",
     ".page-hero h1", ".page-hero .page-lead",
+    ".privacy-document h1", ".privacy-document h2",
     ".values-grid article",
     ".delivery-card", ".notice-card", ".faq-layout > *", ".contacts-grid > *",
     ".product-detail > *", ".not-found > *", ".demo-note",
@@ -956,7 +957,7 @@ function initForms() {
 }
 
 function initContactRequestDialog() {
-  if (location.pathname.toLocaleLowerCase("ru").endsWith("/contacts.html")) return;
+  const isContactsPage = location.pathname.toLocaleLowerCase("ru").endsWith("/contacts.html");
 
   const dialog = document.createElement("dialog");
   dialog.className = "request-dialog contact-request-dialog";
@@ -969,6 +970,7 @@ function initContactRequestDialog() {
       <label>Телефон или e-mail для ответа<input name="contact" autocomplete="email" required placeholder="Укажите способ связи"></label>
       <label>Что нужно подобрать?<textarea name="message" rows="4" placeholder="Оборудование, модель и условия работы"></textarea></label>
       <button class="button button-orange" type="submit">Подготовить запрос</button>
+      <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных. <a href="privacy.html">Политика конфиденциальности</a>.</small>
       <p class="form-success" data-form-success hidden>Спасибо! Заявка подготовлена. Свяжитесь с нами по телефону или почте, чтобы передать её менеджеру.</p>
     </form>`;
   document.body.append(dialog);
@@ -977,7 +979,11 @@ function initContactRequestDialog() {
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a");
-    if (!link || !link.matches(".header-cta, .button") || link.closest(".main-nav, .footer-nav, .footer-bottom")) return;
+    if (!link) return;
+    const isFooterWrite = link.matches(".footer-write");
+    if (!link.matches(".header-cta, .button") || link.closest(".main-nav, .footer-nav")
+      || (link.closest(".footer-bottom") && !isFooterWrite)) return;
+    if (isContactsPage && !isFooterWrite) return;
     const target = new URL(link.href, location.href);
     if (!target.pathname.toLocaleLowerCase("ru").endsWith("/contacts.html")) return;
     event.preventDefault();
