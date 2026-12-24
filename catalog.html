@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f7">
+  <meta name="description" content="Полный каталог промышленного оборудования ПриводПрофи с поиском и фильтрами.">
+  <title>Каталог товаров — ПриводПрофи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>Поставляем оборудование для промышленности</span><a href="tel:+79042538807">+7 904 253 88 07</a></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ПриводПрофи — на главную"><span class="brand-name"><span class="brand-primary">Привод</span><span class="brand-accent">Профи</span></span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a class="active" href="catalog.html">Каталог</a><a href="about.html">О нас</a><a href="delivery.html">Доставка</a><a href="help.html">Помощь</a><a href="contacts.html">Контакты</a></nav>
+    <a class="header-cta" href="contacts.html">Связаться</a>
+  </div></header>
+  <main>
+    <section class="page-hero catalog-page-hero"><div class="container">
+      <div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><span>Каталог</span></div>
+      <h1>Полный <em>каталог</em></h1>
+      <p class="page-lead">Найдите оборудование по названию, категории или производителю.</p>
+    </div></section>
+    <section class="section catalog-section"><div class="container">
+      <p class="demo-note">Пять марок и новые товарные позиции здесь демонстрационные; названия моделей и цены условные.</p>
+      <div class="full-catalog-toolbar">
+        <label class="catalog-search"><span class="visually-hidden">Поиск по названию</span><input type="search" data-catalog-search placeholder="Поиск по названию товара" autocomplete="off"></label>
+        <label class="catalog-sort"><span class="visually-hidden">Сортировка товаров</span><select data-catalog-sort aria-label="Сортировка товаров"><option value="popular">Популярные</option><option value="newest">Сначала новые</option><option value="name">По названию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select></label>
+      </div>
+      <div class="full-catalog-layout">
+        <div class="mobile-catalog-filters" aria-label="Быстрые фильтры каталога">
+          <button type="button" class="mobile-catalog-filter-button" data-mobile-filter="sort"><span aria-hidden="true">⇅</span><span class="visually-hidden">Сортировка</span></button>
+          <button type="button" class="mobile-catalog-filter-button" data-mobile-filter="category">Категория<span class="mobile-filter-count" data-mobile-filter-count="category" hidden></span></button>
+          <button type="button" class="mobile-catalog-filter-button" data-mobile-filter="manufacturer">Производитель<span class="mobile-filter-count" data-mobile-filter-count="manufacturer" hidden></span></button>
+          <button type="button" class="mobile-catalog-filter-button" data-mobile-filter="type">Тип<span class="mobile-filter-count" data-mobile-filter-count="type" hidden></span></button>
+        </div>
+        <aside class="catalog-sidebar" aria-label="Фильтры каталога">
+          <div class="catalog-sidebar-heading"><h2>Фильтры</h2><button type="button" class="catalog-reset" data-full-catalog-reset>Сбросить</button></div>
+          <fieldset class="catalog-filter-group"><legend>Категория</legend><div class="catalog-filter-options" data-catalog-category-filters></div><button type="button" class="catalog-filter-toggle" data-catalog-category-toggle aria-expanded="false">Показать полностью</button></fieldset>
+          <fieldset class="catalog-filter-group"><legend>Производитель</legend><div class="catalog-filter-options" data-catalog-manufacturer-filters></div><button type="button" class="catalog-filter-toggle" data-catalog-manufacturer-toggle aria-expanded="false">Показать полностью</button></fieldset>
+          <fieldset class="catalog-filter-group"><legend>Тип</legend><div class="catalog-filter-options" data-catalog-type-filters></div><button type="button" class="catalog-filter-toggle" data-catalog-type-toggle aria-expanded="false">Показать полностью</button></fieldset>
+        </aside>
+        <div class="catalog-results">
+          <div class="catalog-status"><span data-full-catalog-count>0 товаров</span></div>
+          <div class="product-grid" data-full-catalog-products></div>
+          <div class="empty-state" data-full-catalog-empty hidden><span>∅</span><h2>Ничего не найдено</h2><p>Измените запрос или выбранные фильтры.</p><button type="button" class="button button-orange" data-full-catalog-reset-empty>Сбросить фильтры</button></div>
+        </div>
+      </div>
+      <dialog class="mobile-filter-sheet" data-mobile-filter-sheet aria-labelledby="mobile-filter-title">
+        <div class="mobile-filter-sheet-content">
+          <div class="mobile-filter-sheet-heading" data-mobile-filter-drag><span class="mobile-filter-sheet-handle" aria-hidden="true"></span><h2 id="mobile-filter-title" data-mobile-filter-title>Категория</h2><button type="button" class="mobile-filter-sheet-close" data-mobile-filter-close aria-label="Закрыть">×</button></div>
+          <div class="mobile-filter-sheet-options" data-mobile-filter-options></div>
+          <div class="mobile-filter-sheet-actions"><button type="button" class="mobile-filter-reset" data-mobile-filter-reset>Сбросить</button><button type="button" class="button button-orange" data-mobile-filter-apply>Показать товары</button></div>
+        </div>
+      </dialog>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand" href="index.html"><span class="brand-name"><span class="brand-primary">Привод</span><span class="brand-accent">Профи</span></span></a><div class="footer-nav"><a href="catalog.html">Каталог</a><a href="about.html">О нас</a><a href="delivery.html">Доставка</a><a href="help.html">Помощь</a><a href="contacts.html">Контакты</a></div><div class="footer-contact"><a href="tel:+79042538807">+7 904 253 88 07</a><a href="mailto:info-gearbox@yandex.ru">info-gearbox@yandex.ru</a></div></div><div class="container footer-bottom"><span>© 2026 ПриводПрофи</span><span>Промышленное оборудование и инженерные решения</span><a href="contacts.html">Написать нам</a></div></footer>
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Вернуться наверх" title="Вернуться наверх" hidden><span aria-hidden="true">^</span></button>
+</body>
+</html>
