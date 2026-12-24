@@ -618,11 +618,11 @@ function renderFullCatalog() {
   };
   const renderFilterOptions = (host, toggle, name, options, selectedValues, expanded) => {
     const selected = new Set(selectedValues);
-    const selectedOptions = options.filter(([value]) => selected.has(value));
     const unselectedOptions = options.filter(([value]) => !selected.has(value));
-    const visibleOptions = expanded
-      ? [...selectedOptions, ...unselectedOptions]
-      : [...selectedOptions, ...unselectedOptions.slice(0, Math.max(0, filterOptionLimit - selectedOptions.length))];
+    const visibleValues = expanded
+      ? new Set(options.map(([value]) => value))
+      : new Set([...selected, ...unselectedOptions.slice(0, Math.max(0, filterOptionLimit - selected.size)).map(([value]) => value)]);
+    const visibleOptions = options.filter(([value]) => visibleValues.has(value));
     host.innerHTML = visibleOptions.map(([value, label]) => `
       <label class="catalog-filter-option">
         <input type="checkbox" name="${name}" value="${value}"${selected.has(value) ? " checked" : ""}>
