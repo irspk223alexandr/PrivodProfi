@@ -584,6 +584,27 @@ function renderFullCatalog() {
   const mobileFilterTitle = document.querySelector("[data-mobile-filter-title]");
   const mobileFilterOptions = document.querySelector("[data-mobile-filter-options]");
   const mobileFilterDrag = document.querySelector("[data-mobile-filter-drag]");
+  const mobileCatalogFilters = document.querySelector(".mobile-catalog-filters");
+  const mobileCatalogScrollbar = document.querySelector("[data-mobile-catalog-scrollbar]");
+  const mobileCatalogScrollbarThumb = document.querySelector("[data-mobile-catalog-scrollbar-thumb]");
+  const updateMobileCatalogScrollbar = () => {
+    if (!mobileCatalogFilters || !mobileCatalogScrollbar || !mobileCatalogScrollbarThumb) return;
+    const viewportWidth = mobileCatalogFilters.clientWidth;
+    const contentWidth = mobileCatalogFilters.scrollWidth;
+    const maxScroll = contentWidth - viewportWidth;
+    if (viewportWidth === 0 || maxScroll <= 1) {
+      mobileCatalogScrollbar.hidden = true;
+      return;
+    }
+
+    mobileCatalogScrollbar.hidden = false;
+    const trackWidth = mobileCatalogScrollbar.clientWidth;
+    const travel = trackWidth / 2;
+    const progress = Math.max(0, Math.min(1, mobileCatalogFilters.scrollLeft / maxScroll));
+    mobileCatalogScrollbarThumb.style.transform = `translateX(${travel * progress}px)`;
+  };
+  mobileCatalogFilters?.addEventListener("scroll", updateMobileCatalogScrollbar, { passive: true });
+  window.addEventListener("resize", updateMobileCatalogScrollbar, { passive: true });
 
   const categoryOptions = equipmentCategories.map(({ id, title }) => [id, title]);
   const manufacturers = [...new Set(products.map((item) => item.manufacturer).filter(Boolean))]
@@ -762,6 +783,7 @@ function renderFullCatalog() {
       badge.textContent = selectedCount ? String(selectedCount) : "";
       badge.hidden = selectedCount === 0;
     });
+    updateMobileCatalogScrollbar();
     prepareScrollAnimations(grid);
   }
 
