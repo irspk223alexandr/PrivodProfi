@@ -42,9 +42,18 @@
         <div class="mobile-catalog-scrollbar" data-mobile-catalog-scrollbar aria-hidden="true" hidden><span data-mobile-catalog-scrollbar-thumb></span></div>
         <aside class="catalog-sidebar" aria-label="Фильтры каталога">
           <div class="catalog-sidebar-heading"><h2>Фильтры</h2><button type="button" class="catalog-reset" data-full-catalog-reset>Сбросить</button></div>
-          <fieldset class="catalog-filter-group"><legend>Категория</legend><div class="catalog-filter-options" data-catalog-category-filters></div><button type="button" class="catalog-filter-toggle" data-catalog-category-toggle aria-expanded="false">Показать полностью</button></fieldset>
-          <fieldset class="catalog-filter-group"><legend>Производитель</legend><div class="catalog-filter-options" data-catalog-manufacturer-filters></div><button type="button" class="catalog-filter-toggle" data-catalog-manufacturer-toggle aria-expanded="false">Показать полностью</button></fieldset>
-          <fieldset class="catalog-filter-group"><legend>Тип</legend><div class="catalog-filter-options" data-catalog-type-filters></div><button type="button" class="catalog-filter-toggle" data-catalog-type-toggle aria-expanded="false">Показать полностью</button></fieldset>
+          <fieldset class="catalog-filter-group">
+            <legend><button type="button" class="catalog-filter-accordion" data-filter-accordion="category" aria-expanded="false" aria-controls="catalog-category-filter-panel"><span class="catalog-filter-accordion-copy"><span class="catalog-filter-title">Категория</span><span class="catalog-filter-summary" data-filter-summary="category" hidden></span></span><span class="catalog-filter-chevron" aria-hidden="true"></span></button></legend>
+            <div class="catalog-filter-panel" id="catalog-category-filter-panel" data-filter-panel="category" aria-hidden="true" inert><div class="catalog-filter-options" data-catalog-category-filters></div></div>
+          </fieldset>
+          <fieldset class="catalog-filter-group">
+            <legend><button type="button" class="catalog-filter-accordion" data-filter-accordion="manufacturer" aria-expanded="false" aria-controls="catalog-manufacturer-filter-panel"><span class="catalog-filter-accordion-copy"><span class="catalog-filter-title">Производитель</span><span class="catalog-filter-summary" data-filter-summary="manufacturer" hidden></span></span><span class="catalog-filter-chevron" aria-hidden="true"></span></button></legend>
+            <div class="catalog-filter-panel" id="catalog-manufacturer-filter-panel" data-filter-panel="manufacturer" aria-hidden="true" inert><div class="catalog-filter-options" data-catalog-manufacturer-filters></div></div>
+          </fieldset>
+          <fieldset class="catalog-filter-group">
+            <legend><button type="button" class="catalog-filter-accordion" data-filter-accordion="type" aria-expanded="false" aria-controls="catalog-type-filter-panel"><span class="catalog-filter-accordion-copy"><span class="catalog-filter-title">Тип</span><span class="catalog-filter-summary" data-filter-summary="type" hidden></span></span><span class="catalog-filter-chevron" aria-hidden="true"></span></button></legend>
+            <div class="catalog-filter-panel" id="catalog-type-filter-panel" data-filter-panel="type" aria-hidden="true" inert><div class="catalog-filter-options" data-catalog-type-filters></div></div>
+          </fieldset>
         </aside>
         <div class="catalog-results">
           <div class="catalog-status"><span data-full-catalog-count>0 товаров</span></div>

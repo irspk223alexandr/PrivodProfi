@@ -574,11 +574,8 @@ function renderFullCatalog() {
   const search = document.querySelector("[data-catalog-search]");
   const sort = document.querySelector("[data-catalog-sort]");
   const categoryFilters = document.querySelector("[data-catalog-category-filters]");
-  const categoryToggle = document.querySelector("[data-catalog-category-toggle]");
   const manufacturerFilters = document.querySelector("[data-catalog-manufacturer-filters]");
-  const manufacturerToggle = document.querySelector("[data-catalog-manufacturer-toggle]");
   const typeFilters = document.querySelector("[data-catalog-type-filters]");
-  const typeToggle = document.querySelector("[data-catalog-type-toggle]");
   const count = document.querySelector("[data-full-catalog-count]");
   const empty = document.querySelector("[data-full-catalog-empty]");
   const mobileFilterSheet = document.querySelector("[data-mobile-filter-sheet]");
@@ -611,44 +608,72 @@ function renderFullCatalog() {
   const manufacturers = [...new Set(products.map((item) => item.manufacturer).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, "ru"));
   const manufacturerOptions = manufacturers.map((value) => [value, value]);
-  const filterOptionLimit = 5;
-  const expandedFilters = {
-    category: false,
-    manufacturer: false,
-    type: false
-  };
-  const renderFilterOptions = (host, toggle, name, options, selectedValues, expanded) => {
-    const selected = new Set(selectedValues);
-    const unselectedOptions = options.filter(([value]) => !selected.has(value));
-    const visibleValues = expanded
-      ? new Set(options.map(([value]) => value))
-      : new Set([...selected, ...unselectedOptions.slice(0, Math.max(0, filterOptionLimit - selected.size)).map(([value]) => value)]);
-    const visibleOptions = options.filter(([value]) => visibleValues.has(value));
-    host.innerHTML = visibleOptions.map(([value, label]) => `
-      <label class="catalog-filter-option">
-        <input type="checkbox" name="${name}" value="${value}"${selected.has(value) ? " checked" : ""}>
-        <span>${label}</span>
-      </label>`).join("");
-    toggle.hidden = options.length <= filterOptionLimit;
-    toggle.textContent = expanded ? "Скрыть" : "Показать полностью";
-    toggle.setAttribute("aria-expanded", String(expanded));
-  };
+  const selectedValues = (host) => [...host.querySelectorAll("input:checked")].map((input) => input.value);
   const getAvailableTypes = (selectedCategories) => [...new Set(products
     .filter((item) => selectedCategories.length === 0 || selectedCategories.includes(catalogCategoryByProductCategory[item.category]))
     .map((item) => item.productType)
     .filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, "ru"));
-  const selectedValues = (host) => [...host.querySelectorAll("input:checked")].map((input) => input.value);
+  const filterGroups = {
+    category: {
+      host: categoryFilters,
+      button: document.querySelector('[data-filter-accordion="category"]'),
+      panel: document.querySelector('[data-filter-panel="category"]'),
+      summary: document.querySelector('[data-filter-summary="category"]'),
+      name: "catalog-category",
+      options: () => categoryOptions
+    },
+    manufacturer: {
+      host: manufacturerFilters,
+      button: document.querySelector('[data-filter-accordion="manufacturer"]'),
+      panel: document.querySelector('[data-filter-panel="manufacturer"]'),
+      summary: document.querySelector('[data-filter-summary="manufacturer"]'),
+      name: "catalog-manufacturer",
+      options: () => manufacturerOptions
+    },
+    type: {
+      host: typeFilters,
+      button: document.querySelector('[data-filter-accordion="type"]'),
+      panel: document.querySelector('[data-filter-panel="type"]'),
+      summary: document.querySelector('[data-filter-summary="type"]'),
+      name: "catalog-type",
+      options: () => getAvailableTypes(selectedValues(categoryFilters)).map((value) => [value, value])
+    }
+  };
+  const setFilterExpanded = (group, expanded) => {
+    group.button.setAttribute("aria-expanded", String(expanded));
+    group.panel.setAttribute("aria-hidden", String(!expanded));
+    group.panel.inert = !expanded;
+  };
+  Object.values(filterGroups).forEach((group) => {
+    setFilterExpanded(group, group.button.getAttribute("aria-expanded") === "true");
+    group.button.addEventListener("click", () => {
+      setFilterExpanded(group, group.button.getAttribute("aria-expanded") !== "true");
+    });
+  });
+  const renderFilterOptions = (group, options, selectedValues) => {
+    const selected = new Set(selectedValues);
+    group.host.innerHTML = options.map(([value, label]) => `
+      <label class="catalog-filter-option">
+        <input type="checkbox" name="${group.name}" value="${value}"${selected.has(value) ? " checked" : ""}>
+        <span>${label}</span>
+      </label>`).join("");
+    const selectedLabels = options.filter(([value]) => selected.has(value)).map(([, label]) => label);
+    const visibleLabels = selectedLabels.slice(0, 2);
+    const additionalCount = selectedLabels.length - visibleLabels.length;
+    group.summary.textContent = `${visibleLabels.join(", ")}${additionalCount > 0 ? ` и ещё ${additionalCount}` : ""}`;
+    group.summary.hidden = selectedLabels.length === 0;
+  };
   const mobileFilterConfig = {
-    category: { title: "Категория", host: categoryFilters, toggle: categoryToggle, name: "catalog-category", options: () => categoryOptions },
-    manufacturer: { title: "Производитель", host: manufacturerFilters, toggle: manufacturerToggle, name: "catalog-manufacturer", options: () => manufacturerOptions },
-    type: { title: "Тип", host: typeFilters, toggle: typeToggle, name: "catalog-type", options: () => getAvailableTypes(selectedValues(categoryFilters)).map((value) => [value, value]) }
+    category: { title: "Категория", group: filterGroups.category },
+    manufacturer: { title: "Производитель", group: filterGroups.manufacturer },
+    type: { title: "Тип", group: filterGroups.type }
   };
   let activeMobileFilter = null;
   const requestedCategories = [...new Set(new URLSearchParams(location.search).getAll("category"))]
     .filter((value) => categoryOptions.some(([option]) => option === value));
   if (requestedCategories.length) {
-    renderFilterOptions(categoryFilters, categoryToggle, "catalog-category", categoryOptions, requestedCategories, false);
+    renderFilterOptions(filterGroups.category, categoryOptions, requestedCategories);
   }
 
   const renderMobileFilterSheet = (filter) => {
@@ -665,8 +690,8 @@ function renderFullCatalog() {
 
     const config = mobileFilterConfig[filter];
     mobileFilterTitle.textContent = config.title;
-    const selected = new Set(selectedValues(config.host));
-    mobileFilterOptions.innerHTML = config.options().map(([value, label]) => `
+    const selected = new Set(selectedValues(config.group.host));
+    mobileFilterOptions.innerHTML = config.group.options().map(([value, label]) => `
       <label class="mobile-filter-option">
         <input type="checkbox" value="${value}"${selected.has(value) ? " checked" : ""}>
         <span>${label}</span>
@@ -681,8 +706,7 @@ function renderFullCatalog() {
     } else if (activeMobileFilter) {
       const config = mobileFilterConfig[activeMobileFilter];
       const selected = [...mobileFilterOptions.querySelectorAll("input:checked")].map((input) => input.value);
-      expandedFilters[activeMobileFilter] = true;
-      renderFilterOptions(config.host, config.toggle, config.name, config.options(), selected, true);
+      renderFilterOptions(config.group, config.group.options(), selected);
       update();
     }
     if (closeSheet && mobileFilterSheet.open) closeMobileFilterSheet();
@@ -747,15 +771,21 @@ function renderFullCatalog() {
   };
 
   function update() {
+    const activeElement = document.activeElement;
+    const focusedGroup = Object.values(filterGroups).find(({ host }) => host.contains(activeElement));
+    const focusedValue = focusedGroup && activeElement instanceof HTMLInputElement ? activeElement.value : null;
     const query = search.value.trim().toLocaleLowerCase("ru");
     const selectedCategories = selectedValues(categoryFilters);
     const selectedManufacturers = selectedValues(manufacturerFilters);
     const selectedTypes = selectedValues(typeFilters);
     const availableTypes = getAvailableTypes(selectedCategories);
     const retainedTypes = selectedTypes.filter((type) => availableTypes.includes(type));
-    renderFilterOptions(categoryFilters, categoryToggle, "catalog-category", categoryOptions, selectedCategories, expandedFilters.category);
-    renderFilterOptions(manufacturerFilters, manufacturerToggle, "catalog-manufacturer", manufacturerOptions, selectedManufacturers, expandedFilters.manufacturer);
-    renderFilterOptions(typeFilters, typeToggle, "catalog-type", availableTypes.map((value) => [value, value]), retainedTypes, expandedFilters.type);
+    renderFilterOptions(filterGroups.category, categoryOptions, selectedCategories);
+    renderFilterOptions(filterGroups.manufacturer, manufacturerOptions, selectedManufacturers);
+    renderFilterOptions(filterGroups.type, availableTypes.map((value) => [value, value]), retainedTypes);
+    if (focusedGroup && focusedValue !== null) {
+      [...focusedGroup.host.querySelectorAll("input")].find((input) => input.value === focusedValue)?.focus({ preventScroll: true });
+    }
     const shown = products.filter((item) => {
       const matchesSearch = !query || item.name.toLocaleLowerCase("ru").includes(query);
       const matchesManufacturer = selectedManufacturers.length === 0 || selectedManufacturers.includes(item.manufacturer);
@@ -780,7 +810,7 @@ function renderFullCatalog() {
     empty.hidden = shown.length > 0;
     grid.hidden = shown.length === 0;
     document.querySelectorAll("[data-mobile-filter-count]").forEach((badge) => {
-      const selectedCount = selectedValues(mobileFilterConfig[badge.dataset.mobileFilterCount].host).length;
+      const selectedCount = selectedValues(mobileFilterConfig[badge.dataset.mobileFilterCount].group.host).length;
       badge.textContent = selectedCount ? String(selectedCount) : "";
       badge.hidden = selectedCount === 0;
     });
@@ -791,18 +821,6 @@ function renderFullCatalog() {
   search.addEventListener("input", update);
   sort.addEventListener("change", update);
   categoryFilters.addEventListener("change", update);
-  categoryToggle.addEventListener("click", () => {
-    expandedFilters.category = !expandedFilters.category;
-    update();
-  });
-  manufacturerToggle.addEventListener("click", () => {
-    expandedFilters.manufacturer = !expandedFilters.manufacturer;
-    update();
-  });
-  typeToggle.addEventListener("click", () => {
-    expandedFilters.type = !expandedFilters.type;
-    update();
-  });
   manufacturerFilters.addEventListener("change", update);
   typeFilters.addEventListener("change", update);
   document.querySelectorAll("[data-full-catalog-reset], [data-full-catalog-reset-empty]")

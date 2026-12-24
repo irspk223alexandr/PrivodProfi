@@ -198,17 +198,24 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
 .catalog-sidebar-heading h2 { margin: 0; font-size: 18px; letter-spacing: -.03em; }
 .catalog-reset { padding: 4px 0; border: 0; background: none; color: var(--orange); cursor: pointer; font-size: 12px; font-weight: 700; }
 .catalog-filter-group { min-width: 0; padding: 17px 0 0; margin: 17px 0 0; border: 0; border-top: 1px solid #e9edef; }
-.catalog-filter-group legend { padding: 0; margin-bottom: 12px; font-size: 14px; font-weight: 800; }
+.catalog-filter-group legend { display: block; width: 100%; padding: 0; margin: 0; }
+.catalog-filter-accordion { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 0; border: 0; background: none; color: #303b40; cursor: pointer; font: inherit; text-align: left; }
+.catalog-filter-accordion:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.catalog-filter-accordion-copy { display: grid; min-width: 0; gap: 4px; }
+.catalog-filter-title { font-size: 14px; font-weight: 800; }
+.catalog-filter-summary { overflow: hidden; color: var(--orange); font-size: 11px; font-weight: 700; line-height: 1.35; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.catalog-filter-chevron { width: 8px; height: 8px; flex: 0 0 auto; margin: -4px 3px 0 0; border-right: 2px solid #69747a; border-bottom: 2px solid #69747a; transform: rotate(45deg); transition: transform .24s ease; }
+.catalog-filter-accordion[aria-expanded="true"] .catalog-filter-chevron { margin-top: 4px; transform: rotate(225deg); }
+.catalog-filter-panel { display: grid; grid-template-rows: 0fr; padding-top: 0; opacity: 0; transition: grid-template-rows .28s ease, padding-top .28s ease, opacity .2s ease; }
+.catalog-filter-panel[aria-hidden="false"] { grid-template-rows: 1fr; padding-top: 12px; opacity: 1; }
 .catalog-filter-options { display: grid; gap: 10px; }
+.catalog-filter-panel > .catalog-filter-options { min-height: 0; overflow: hidden; }
 .catalog-filter-option { display: flex; align-items: flex-start; gap: 9px; color: #39454b; cursor: pointer; font-size: 13px; line-height: 1.4; }
 .catalog-filter-option input { width: 16px; height: 16px; flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--orange); }
 .catalog-filter-option input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .catalog-filter-option input[type="checkbox"]:checked,
 .mobile-filter-option input[type="checkbox"]:checked { -webkit-appearance: none; appearance: none; display: grid; place-items: center; padding: 0; border: 1px solid var(--orange); border-radius: 4px; background-color: var(--orange); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position: center; background-repeat: no-repeat; background-size: 72% 72%; }
 .catalog-filter-option:hover { color: var(--orange); }
-.catalog-filter-toggle { padding: 0; margin-top: 11px; border: 0; background: none; color: var(--orange); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; text-align: left; }
-.catalog-filter-toggle:hover { text-decoration: underline; }
-.catalog-filter-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .mobile-catalog-filters,
 .mobile-catalog-scrollbar { display: none; }
 .mobile-catalog-filter-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; flex: 0 0 auto; padding: 0 13px; border: 1px solid #dce2e5; border-radius: 999px; background: #fff; color: #303b40; cursor: pointer; font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -1231,6 +1238,8 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .site-preloader-spinner { animation: none; }
+  .catalog-filter-panel,
+  .catalog-filter-chevron { transition: none; }
   .catalog-filter-option,
   .mobile-filter-option,
   .mobile-filter-sheet[open],
