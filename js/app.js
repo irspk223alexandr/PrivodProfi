@@ -367,10 +367,19 @@ function renderCategoryDetail() {
         </div>
       </div>
     </section>
-    <section class="section technical-section"><div class="container technical-grid">
-      <article class="technical-overview"><h2>Техническое<br><em>описание</em></h2><p>${technicalDescription || category.description}</p></article>
+    <section class="section technical-section category-detail-technical-section"><div class="container technical-grid">
+      <article class="technical-overview">
+        <h2>Техническое<br><em>описание</em></h2>
+        <p>${technicalDescription || category.description}</p>
+      </article>
       <aside class="selection-panel"><h2>Что уточнить</h2><ul>${category.selection.map((item) => `<li>${item}</li>`).join("")}</ul><p class="selection-note">Точные характеристики и совместимость сверяются по модели и документации производителя.</p></aside>
     </div></section>
+    <section class="section category-documents-section category-detail-documents-section">
+      <div class="container">
+        <h3 class="category-detail-documents-heading">Фотографии и технические документы</h3>
+        <div class="category-document-list">${renderCategoryPdfDocuments(category)}</div>
+      </div>
+    </section>
     <section class="section category-context-section">
       <div class="container">
         <div class="section-heading"><div><h2>Подробнее о <em>направлении</em></h2><p class="page-lead">Применение, ориентиры для подбора и доступные материалы.</p></div></div>
@@ -398,14 +407,6 @@ function renderCategoryDetail() {
             <p>${photoDocumentNote} Технические параметры и габаритные чертежи сверяются по конкретной серии и производителю.</p>
             <p>Test.pdf ниже — тестовый пример, а не настоящий чертёж.</p>
           </article>
-        </div>
-      </div>
-    </section>
-    <section class="section category-documents-section">
-      <div class="container">
-        <div class="section-heading"><div><h2>Фотографии и <em>технические документы</em></h2><p class="page-lead">Отдельные PDF-файлы для направления «${category.title}».</p></div></div>
-        <div class="category-document-list">
-          ${renderCategoryPdfDocuments(category)}
         </div>
         <a class="button button-dark category-back-link" href="catalog.html">Вернуться в каталог</a>
       </div>
