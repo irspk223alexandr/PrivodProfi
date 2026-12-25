@@ -38,6 +38,7 @@ const equipmentCategories = [
     applications: "Конвейеры, смесители, упаковочные линии и другое оборудование с механическим приводом.",
     selection: ["Требуемый момент и скорость на выходном валу", "Режим работы и характер нагрузки", "Способ монтажа и положение установки", "Среда эксплуатации и требования к защите"],
     image: "assets/catalog-motor-gearbox.avif",
+    photoPdf: "assets/docs/photo-drives-01.pdf",
     technicalDescription: "",
     photos: ["assets/catalog-motor-gearbox.avif"],
     drawings: []
@@ -50,6 +51,7 @@ const equipmentCategories = [
     applications: "Насосы, вентиляторы, станки, конвейеры и общепромышленные механизмы.",
     selection: ["Мощность и требуемая частота вращения", "Параметры питающей сети", "Монтажное исполнение и размеры вала", "Условия эксплуатации и степень защиты"],
     image: "assets/catalog-motors.avif",
+    photoPdf: "assets/docs/photo-motors-01.pdf",
     technicalDescription: "",
     photos: ["assets/catalog-motors.avif"],
     drawings: []
@@ -62,6 +64,7 @@ const equipmentCategories = [
     applications: "Приводы насосов и вентиляторов, конвейерные линии и оборудование с регулируемой скоростью.",
     selection: ["Данные электродвигателя и тип нагрузки", "Напряжение и количество фаз питания", "Нужен ли плавный пуск или регулирование скорости", "Способ управления, защиты и монтажа"],
     image: "assets/catalog-converters.avif",
+    photoPdf: "assets/docs/photo-converters-soft-starters-01.pdf",
     technicalDescription: "",
     photos: ["assets/catalog-converters.avif"],
     drawings: []
@@ -74,6 +77,7 @@ const equipmentCategories = [
     applications: "Контроль технологических параметров и автоматизация производственных установок.",
     selection: ["Измеряемая величина и диапазон", "Тип выходного сигнала и интерфейс", "Условия монтажа и окружающая среда", "Требования к индикации и системе управления"],
     image: "assets/catalog-automation.avif",
+    photoPdf: "assets/docs/photo-kipia-01.pdf",
     technicalDescription: "",
     photos: ["assets/catalog-automation.avif"],
     drawings: []
@@ -98,6 +102,7 @@ const equipmentCategories = [
     applications: "Электромонтаж, обслуживание оборудования и комплектация производственных объектов.",
     selection: ["Назначение и тип компонента", "Электрические параметры системы", "Способ установки и условия монтажа", "Требования проекта и документации"],
     image: "assets/catalog-electrical.avif",
+    photoPdf: "assets/docs/photo-electrical-01.pdf",
     technicalDescription: "",
     photos: ["assets/catalog-electrical.avif"],
     drawings: []
@@ -110,6 +115,7 @@ const equipmentCategories = [
     applications: "Приводные линии, станки, конвейеры и механические сборки.",
     selection: ["Тип соединения и присоединительные размеры", "Передаваемый момент и скорость", "Материал и условия работы", "Требования к точности и совместимости"],
     image: "assets/catalog-transmission.avif",
+    photoPdf: "assets/docs/photo-transmission-01.pdf",
     technicalDescription: "",
     photos: ["assets/catalog-transmission.avif"],
     drawings: []
@@ -146,8 +152,9 @@ const equipmentCategories = [
     applications: "Резервное и автономное электроснабжение объектов и оборудования.",
     selection: ["Состав и режим подключаемой нагрузки", "Требуемая схема резервирования", "Тип топлива и условия эксплуатации", "Уровень автоматизации и место установки"],
     image: "assets/generator.svg",
+    photoPdf: "assets/docs/photo-generators-01.pdf",
     technicalDescription: "",
-    photos: [],
+    photos: ["assets/catalog-generators.png"],
     drawings: []
   },
   {
@@ -229,7 +236,7 @@ function prepareScrollAnimations(root = document) {
     ".delivery-card", ".notice-card", ".faq-layout > *", ".contacts-grid > *",
     ".product-detail > *", ".not-found > *", ".demo-note",
     ".category-detail-hero > *", ".technical-grid > *",
-    ".category-media-card", ".category-media-placeholder"
+    ".category-context-card", ".category-document-card"
   ].join(", ");
   const reveals = [];
 
@@ -288,39 +295,50 @@ function prepareScrollAnimations(root = document) {
   });
 }
 
-function categoryLink(category) {
-  return `catalog.html?category=${encodeURIComponent(category.id)}`;
+function categoryLink(category, isCatalogDirectory) {
+  if (!isCatalogDirectory) return "catalog.html";
+  return `category.html?category=${encodeURIComponent(category.id)}`;
 }
 
 function renderCategoryDirectory() {
   document.querySelectorAll("[data-category-grid]").forEach((grid) => {
+    const isCatalogDirectory = grid.classList.contains("category-grid-catalog");
+    const linkLabel = isCatalogDirectory
+      ? "Технические документы"
+      : "Описание, фото и чертежи";
     grid.innerHTML = equipmentCategories.map((category, index) => `
-      <a class="category-tile" href="${categoryLink(category)}">
+      <a class="category-tile" href="${categoryLink(category, isCatalogDirectory)}">
         <span class="category-tile-number">${String(index + 1).padStart(2, "0")}</span>
         <span class="category-tile-image"><img src="${category.image}" alt="" loading="lazy"></span>
-        <span class="category-tile-copy"><strong>${category.title}</strong><small>${category.teaser}</small><span class="category-tile-link">Описание, фото и чертежи</span></span>
+        <span class="category-tile-copy"><strong>${category.title}</strong><small>${category.teaser}</small><span class="category-tile-link">${linkLabel}</span></span>
       </a>`).join("");
     prepareScrollAnimations(grid);
   });
 }
 
-function renderCategoryGallery(images, categoryTitle, label, fieldName) {
-  if (images.length) {
-    return images.map((src, index) => `<figure class="category-media-card">
-      <div class="category-media-image"><img src="${src}" alt="${categoryTitle} — ${label.toLowerCase()} ${index + 1}" loading="lazy"></div>
-      <figcaption>${label} ${String(index + 1).padStart(2, "0")}</figcaption>
-    </figure>`).join("");
+function renderCategoryPdfDocuments(category) {
+  const documents = [];
+  if (category.photoPdf) {
+    documents.push({
+      name: `Фото оборудования — ${category.title}.pdf`,
+      description: "PDF-документ с фотографией оборудования для этого направления.",
+      path: category.photoPdf
+    });
   }
-
-  const isPhotoGallery = fieldName === "photos";
-  const placeholderIcon = isPhotoGallery
-    ? `<svg class="photo-placeholder-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="5"></rect><circle cx="24" cy="25" r="4"></circle><path d="m14 47 13-13 8 8 8-8 7 13z"></path></svg>`
-    : `<svg class="drawing-placeholder-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10h22l8 8v36H18z"></path><path d="M40 10v10h9M25 30h16M25 38h16M25 46h10"></path></svg>`;
-  const slots = Array.from({ length: 3 }, (_, index) => `<figure class="category-media-card category-media-placeholder">
-    <div class="category-media-image category-media-placeholder-art">${placeholderIcon}</div>
-    <figcaption>${label} ${String(index + 1).padStart(2, "0")}</figcaption>
-  </figure>`).join("");
-  return slots;
+  documents.push({
+    name: "Test.pdf",
+    description: "Тестовый пример технического документа. Это не настоящий чертёж.",
+    path: "assets/docs/Test.pdf"
+  });
+  return documents.map((document) => `
+    <article class="category-document-card">
+      <span class="category-document-icon" aria-hidden="true">PDF</span>
+      <div class="category-document-copy"><h3>${document.name}</h3><p>${document.description}</p></div>
+      <div class="category-document-actions">
+        <a class="button button-orange" href="${document.path}" target="_blank" rel="noopener">Открыть PDF</a>
+        <a class="category-document-download" href="${document.path}" download>Скачать файл</a>
+      </div>
+    </article>`).join("");
 }
 
 function renderCategoryDetail() {
@@ -330,28 +348,68 @@ function renderCategoryDetail() {
   const categoryId = new URLSearchParams(location.search).get("category");
   const category = equipmentCategories.find((item) => item.id === categoryId);
   if (!category) {
-    host.innerHTML = `<section class="category-detail-hero"><div class="container category-detail-crumbs"><div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><a href="index.html#directions">Каталог</a><span>/</span><span>Направление</span></div></div></section><section class="section"><div class="container not-found"><h1>Откройте <em>каталог</em></h1><p>Выберите раздел каталога на главной странице, чтобы найти нужную техническую информацию.</p><a class="button button-orange" href="index.html#directions">К каталогу </a></div></section>`;
+    host.innerHTML = `<section class="section"><div class="container not-found"><h1>Откройте <em>каталог</em></h1><p>Выберите направление, чтобы посмотреть доступные технические документы.</p><a class="button button-orange" href="catalog.html">К каталогу</a></div></section>`;
     return;
   }
 
   document.title = `${category.title} — ПриводПрофи`;
   const technicalDescription = (category.technicalDescription || "").trim();
-  const photos = renderCategoryGallery(category.photos || [], category.title, "Фото", "photos");
-  const drawings = renderCategoryGallery(category.drawings || [], category.title, "Чертёж", "drawings");
+  const photoDocumentNote = category.photoPdf
+    ? "В материалах ниже доступен PDF-файл с фотографией оборудования."
+    : "Фотография оборудования для этого направления в PDF пока не приложена.";
   host.innerHTML = `
     <section class="category-detail-hero">
-      <div class="container category-detail-crumbs"><div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><a href="index.html#directions">Каталог</a><span>/</span><span data-category-breadcrumb></span></div></div>
+      <div class="container category-detail-crumbs"><div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><a href="catalog.html">Каталог</a><span>/</span><span data-category-breadcrumb></span></div></div>
       <div class="container category-detail-hero-inner">
-      <div class="category-detail-copy"><h1>${category.title}</h1><p class="category-detail-lead">${category.description}</p><a class="button button-orange" href="contacts.html?topic=${encodeURIComponent(category.id)}#request">Запросить консультацию </a></div>
-    </div></section>
+        <div class="category-detail-copy">
+          <h1>${category.title}</h1>
+          <p class="category-detail-lead">${category.description}</p>
+        </div>
+      </div>
+    </section>
     <section class="section technical-section"><div class="container technical-grid">
-      <article class="technical-overview"><h2>Техническое<br><em>описание</em></h2><p>${technicalDescription || category.description}</p><h3>Где применяется</h3><p>${category.applications}</p></article>
+      <article class="technical-overview"><h2>Техническое<br><em>описание</em></h2><p>${technicalDescription || category.description}</p></article>
       <aside class="selection-panel"><h2>Что уточнить</h2><ul>${category.selection.map((item) => `<li>${item}</li>`).join("")}</ul><p class="selection-note">Точные характеристики и совместимость сверяются по модели и документации производителя.</p></aside>
     </div></section>
-    <section class="section drawing-section"><div class="container">
-      <div class="category-media-group"><div class="section-heading"><div><h2>Фотографии <em>оборудования</em></h2></div></div><div class="category-media-grid">${photos}</div></div>
-      <div class="category-media-group"><div class="section-heading"><div><h2>Технические <em>чертежи</em></h2></div></div><div class="category-media-grid">${drawings}</div></div>
-    </div></section>`;
+    <section class="section category-context-section">
+      <div class="container">
+        <div class="section-heading"><div><h2>Подробнее о <em>направлении</em></h2><p class="page-lead">Применение, ориентиры для подбора и доступные материалы.</p></div></div>
+        <div class="category-context-grid">
+          <article class="category-context-card">
+            <span>О направлении</span>
+            <h2>Общие сведения</h2>
+            <p>${category.teaser}</p>
+            <p>Это описание помогает определить нужное направление; точное исполнение выбирают по условиям задачи и данным конкретной модели.</p>
+          </article>
+          <article class="category-context-card">
+            <span>Применение</span>
+            <h2>Где используется</h2>
+            <p>${category.applications}</p>
+            <p>Для конкретного объекта дополнительно учитываются режим работы и условия установки.</p>
+          </article>
+          <article class="category-context-card">
+            <span>Подбор</span>
+            <h2>Что влияет на выбор</h2>
+            <p>Используйте список «Что уточнить» выше как основу для первичного подбора. Сверяйте данные задачи с маркировкой оборудования и документацией производителя.</p>
+          </article>
+          <article class="category-context-card">
+            <span>Документация</span>
+            <h2>Чертежи и материалы</h2>
+            <p>${photoDocumentNote} Технические параметры и габаритные чертежи сверяются по конкретной серии и производителю.</p>
+            <p>Test.pdf ниже — тестовый пример, а не настоящий чертёж.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section category-documents-section">
+      <div class="container">
+        <div class="section-heading"><div><h2>Фотографии и <em>технические документы</em></h2><p class="page-lead">Отдельные PDF-файлы для направления «${category.title}».</p></div></div>
+        <div class="category-document-list">
+          ${renderCategoryPdfDocuments(category)}
+        </div>
+        <a class="button button-dark category-back-link" href="catalog.html">Вернуться в каталог</a>
+      </div>
+    </section>`;
   host.querySelector("[data-category-breadcrumb]").textContent = category.title;
   prepareScrollAnimations(host);
 }
@@ -850,106 +908,73 @@ function renderFullCatalog() {
   update();
 }
 
-function productGalleryMarkup(product) {
-  const images = Array.isArray(product.images) && product.images.length
-    ? product.images
-    : [null, null, null];
-  const slides = images.map((image, index) => {
-    const imageContent = image
-      ? `<img class="product-gallery-image" src="${image}" alt="${product.name} — изображение ${index + 1}"${index ? " loading=\"lazy\"" : ""}>`
-      : `<div class="product-gallery-placeholder" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><rect x="9" y="12" width="46" height="40" rx="5"></rect><circle cx="24" cy="25" r="4"></circle><path d="m13 47 13-13 8 8 8-8 9 13z"></path></svg>
-          <span>Фото ${String(index + 1).padStart(2, "0")}</span>
-        </div>`;
-    return `<div class="product-gallery-slide" data-gallery-slide="${index}" role="group" aria-roledescription="слайд" aria-label="${index + 1} из ${images.length}" aria-hidden="${index !== 0}"${index ? " hidden" : ""}>${imageContent}</div>`;
-  }).join("");
-  const controls = images.length > 1 ? `
-    <button class="product-gallery-arrow product-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">‹</button>
-    <button class="product-gallery-arrow product-gallery-next" type="button" data-gallery-next aria-label="Следующее изображение">›</button>
-    <div class="product-gallery-thumbnails" role="group" aria-label="Выбрать изображение">
-      ${images.map((_, index) => `<button type="button" data-gallery-thumb="${index}" aria-label="Показать изображение ${index + 1}" aria-pressed="${index === 0}">${index + 1}</button>`).join("")}
-    </div>` : "";
-
-  return `<div class="product-detail-image product-detail-gallery" data-product-gallery>
-    <span class="product-badge">${product.badge || "В наличии"}</span>
-    <div class="product-gallery-stage" aria-live="polite">${slides}</div>
-    ${controls}
-    <span class="detail-image-caption">ПРОМЫШЛЕННОЕ ОБОРУДОВАНИЕ / ${categories[product.category].toUpperCase()}</span>
-  </div>`;
-}
-
-function productMediaPlaceholders(product) {
-  const placeholder = (index) => `<article class="product-media-placeholder">
-    <div class="product-media-placeholder-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 9h25l11 11v35H14z"></path><path d="M39 9v12h11M21 31h21M21 39h21M21 47h14"></path></svg></div>
-    <p>${product.name} — чертёж ${String(index).padStart(2, "0")}</p>
-    <small>Изображение будет добавлено позже</small>
-  </article>`;
-  return `<section class="product-media-section" aria-label="Чертежи и схемы товара">
-    <div class="product-media-group"><div class="section-heading"><div><h2>Чертежи <em>и схемы</em></h2></div></div><div class="product-media-grid">${[1, 2, 3].map(placeholder).join("")}</div></div>
-  </section>`;
-}
-
-function initProductGallery(host, imageCount) {
-  if (imageCount < 2) return;
-  const gallery = host.querySelector("[data-product-gallery]");
-  const slides = [...gallery.querySelectorAll("[data-gallery-slide]")];
-  const thumbnails = [...gallery.querySelectorAll("[data-gallery-thumb]")];
-  let activeIndex = 0;
-  let touchStart = null;
-
-  const showImage = (index) => {
-    activeIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, slideIndex) => {
-      const active = slideIndex === activeIndex;
-      slide.hidden = !active;
-      slide.setAttribute("aria-hidden", String(!active));
-      thumbnails[slideIndex].setAttribute("aria-pressed", String(active));
-    });
-  };
-
-  gallery.querySelector("[data-gallery-prev]").addEventListener("click", () => showImage(activeIndex - 1));
-  gallery.querySelector("[data-gallery-next]").addEventListener("click", () => showImage(activeIndex + 1));
-  thumbnails.forEach((button) => button.addEventListener("click", () => {
-    showImage(Number(button.dataset.galleryThumb));
-  }));
-  gallery.addEventListener("touchstart", (event) => {
-    const touch = event.changedTouches[0];
-    touchStart = { x: touch.clientX, y: touch.clientY };
-  }, { passive: true });
-  gallery.addEventListener("touchend", (event) => {
-    if (!touchStart) return;
-    const touch = event.changedTouches[0];
-    const deltaX = touch.clientX - touchStart.x;
-    const deltaY = touch.clientY - touchStart.y;
-    touchStart = null;
-    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
-      showImage(activeIndex + (deltaX < 0 ? 1 : -1));
-    }
-  }, { passive: true });
-}
-
-function renderProduct() {
-  const host = document.querySelector("[data-product-detail]");
+function renderProductCategoryInfo() {
+  const host = document.querySelector("[data-product-category-detail]");
   if (!host) return;
+
   const product = products.find((item) => item.id === new URLSearchParams(location.search).get("id"));
-  if (!product || !product.stock) {
-    host.innerHTML = `<div class="not-found"><h1>Этого товара<br><em>нет на сайте</em></h1><p>Возможно, ссылка устарела. Посмотрите разделы каталога оборудования.</p><a class="button button-orange" href="index.html#directions">Открыть каталог </a></div>`;
+  const categoryId = product && catalogCategoryByProductCategory[product.category];
+  const category = equipmentCategories.find((item) => item.id === categoryId);
+  if (!category) {
+    host.innerHTML = `<section class="section"><div class="container not-found"><h1>Откройте <em>каталог</em></h1><p>Выберите товар из каталога, чтобы посмотреть информацию о его направлении.</p><a class="button button-orange" href="catalog.html">К каталогу</a></div></section>`;
     return;
   }
-  document.title = `${product.name} — ПриводПрофи`;
-  document.querySelector("[data-breadcrumb-product]").textContent = product.name;
-  host.innerHTML = `<div class="product-detail">
-    ${productGalleryMarkup(product)}
-    <div class="product-detail-copy"><h1>${product.name}</h1><p class="detail-manufacturer">Производитель: ${product.manufacturer}</p><div class="detail-stock"><i class="stock-dot"></i> В наличии</div><div class="detail-price">${money.format(product.price)} <span>₽</span></div><p class="detail-description">Надёжное промышленное оборудование для стабильной работы вашей системы. Точную комплектацию, сроки и условия поставки подтвердит специалист.</p><button class="button button-orange buy-button" data-buy-product="${product.id}">Купить</button><p class="detail-help">Нужна помощь с подбором? <a href="contacts.html">Свяжитесь с нами</a></p><div class="spec-list"><h2>Характеристики</h2>${product.specs.map(([label, value]) => `<div class="spec-row"><span>${label}</span><strong>${value}</strong></div>`).join("")}</div></div>
-  </div>${productMediaPlaceholders(product)}`;
-  initProductGallery(host, host.querySelectorAll("[data-gallery-slide]").length);
-  const dialog = document.querySelector("[data-request-dialog]");
-  document.querySelector("[data-buy-product]").addEventListener("click", () => {
-    document.querySelector("[data-dialog-product]").textContent = product.name;
-    dialog.showModal();
-  });
-  dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+  document.title = `${category.title} — каталог ПриводПрофи`;
+  const relatedProducts = products.filter((item) =>
+    item.stock && catalogCategoryByProductCategory[item.category] === category.id
+  );
+  const technicalDescription = (category.technicalDescription || "").trim();
+  host.innerHTML = `
+    <section class="category-detail-hero">
+      <div class="container category-detail-crumbs"><div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><a href="catalog.html">Каталог</a><span>/</span><span>${category.title}</span></div></div>
+      <div class="container category-detail-hero-inner">
+        <div class="category-detail-copy">
+          <span class="catalog-info-kicker">Информация о направлении</span>
+          <h1>${category.title}</h1>
+          <p class="category-detail-lead">${category.description}</p>
+          <div class="catalog-info-hero-actions">
+            <p>Уточните стоимость, наличие и комплектацию по конкретной модели.</p>
+            <button class="button button-orange" type="button" data-order-product="${product.id}">Запросить стоимость и наличие</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section technical-section"><div class="container technical-grid">
+      <article class="technical-overview">
+        <h2>Что входит в <em>раздел</em></h2>
+        <p>${technicalDescription || category.description}</p>
+        <h3>Где применяется</h3><p>${category.applications}</p>
+        <h3>Какие материалы доступны</h3><p>В карточках направления собраны сведения об оборудовании, иллюстрации и технические материалы. Состав документации зависит от конкретной серии и производителя.</p>
+      </article>
+      <aside class="selection-panel"><h2>Что учитывать при подборе</h2><ul>${category.selection.map((item) => `<li>${item}</li>`).join("")}</ul><p class="selection-note">Параметры конкретной модели следует сверять с документацией её производителя.</p></aside>
+    </div></section>
+    <section class="section catalog-items-section">
+      <div class="container">
+        <div class="section-heading"><div><h2>Позиции в <em>разделе</em></h2><p class="page-lead">Примеры оборудования, представленные в каталоге этого направления.</p></div></div>
+        <div class="catalog-info-product-grid">
+          ${relatedProducts.map((item) => `<article class="catalog-info-product">
+            <div class="catalog-info-product-heading">
+              <span class="catalog-info-product-visual" aria-hidden="true"><span class="product-illustration illustration-${item.image}"></span></span>
+              <div><span class="catalog-info-product-type">${item.productType}</span><h3>${item.name}</h3><p>Производитель: ${item.manufacturer}</p></div>
+            </div>
+            <h4>Характеристики</h4>
+            <dl>${item.specs.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
+            <div class="catalog-info-product-actions"><span>Уточните цену и наличие у специалиста</span><button class="button button-orange" type="button" data-order-product="${item.id}">Заказать</button></div>
+          </article>`).join("")}
+        </div>
+      </div>
+    </section>
+    <section class="section category-documents-section">
+      <div class="container">
+        <div class="section-heading"><div><h2>Фотографии и <em>технические документы</em></h2><p class="page-lead">Отдельные PDF-файлы для направления «${category.title}».</p></div></div>
+        <div class="category-document-list">
+          ${renderCategoryPdfDocuments(category)}
+        </div>
+        <a class="button button-dark category-back-link" href="catalog.html">Вернуться в каталог</a>
+      </div>
+    </section>`;
+  prepareScrollAnimations(host);
 }
 
 function bindRequestForm(form, topic, requestType = "Консультация") {
@@ -961,7 +986,6 @@ function bindRequestForm(form, topic, requestType = "Консультация") 
     event.preventDefault();
     const success = form.querySelector("[data-form-success]");
     if (success) success.hidden = false;
-    form.reset();
   });
 }
 
@@ -987,15 +1011,38 @@ function initContactRequestDialog() {
       <label>Ваше имя<input name="name" autocomplete="name" required placeholder="Как к вам обращаться?"></label>
       <label>Телефон или e-mail для ответа<input name="contact" autocomplete="email" required placeholder="Укажите способ связи"></label>
       <label>Что нужно подобрать?<textarea name="message" rows="4" placeholder="Оборудование, модель и условия работы"></textarea></label>
-      <button class="button button-orange" type="submit">Подготовить запрос</button>
-      <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных. <a href="privacy.html">Политика конфиденциальности</a>.</small>
-      <p class="form-success" data-form-success hidden>Спасибо! Заявка подготовлена. Свяжитесь с нами по телефону или почте, чтобы передать её менеджеру.</p>
+      <button class="button button-orange" type="submit">Показать контакты</button>
+      <small>Автоматическая отправка на сайте не настроена. Заполненные данные останутся в форме.</small>
+      <p class="form-success" data-form-success hidden>Заявка не отправлена автоматически. Позвоните нам по <a href="tel:+79042538807">+7 904 253 88 07</a> или напишите <a href="mailto:info-gearbox@yandex.ru">info-gearbox@yandex.ru</a>.</p>
     </form>`;
   document.body.append(dialog);
   const form = dialog.querySelector("[data-request-form]");
   bindRequestForm(form);
 
   document.addEventListener("click", (event) => {
+    const orderButton = event.target.closest("[data-order-product]");
+    if (orderButton) {
+      event.preventDefault();
+      const requestedProduct = products.find((item) => item.id === orderButton.dataset.orderProduct);
+      if (requestedProduct) {
+        const requestedCategory = equipmentCategories.find((item) =>
+          item.id === catalogCategoryByProductCategory[requestedProduct.category]
+        );
+        const message = form.querySelector('[name="message"]');
+        if (message && !message.value.trim()) {
+          message.value = [
+            "Запрос стоимости и наличия",
+            `Товар: ${requestedProduct.name}`,
+            `Производитель: ${requestedProduct.manufacturer}`,
+            requestedCategory && `Направление: ${requestedCategory.title}`,
+            `Тип: ${requestedProduct.productType}`
+          ].filter(Boolean).join("\n");
+        }
+      }
+      if (!dialog.open) dialog.showModal();
+      return;
+    }
+
     const link = event.target.closest("a");
     if (!link) return;
     const isFooterWrite = link.matches(".footer-write");
@@ -1012,7 +1059,7 @@ function initContactRequestDialog() {
     if (topic && message && !message.value) {
       message.value = `${target.searchParams.get("docs") === "1" ? "Запрос технической документации" : "Консультация"} по направлению: ${topic.title}`;
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   });
   dialog.querySelector("[data-contact-dialog-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
@@ -1100,7 +1147,7 @@ initPreloader();
 renderCatalog();
 renderFullCatalog();
 renderFeatured();
-renderProduct();
+renderProductCategoryInfo();
 renderCategoryDirectory();
 renderCategoryDetail();
 initForms();
